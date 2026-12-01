@@ -16,3 +16,8 @@ build Cloudflare concluído. Navegador Chromium: desktop 1440 px e mobile 390 px
 busca/resultado, menu, porções e checklist; sem imagens quebradas/overflow.
 HTML inicial entregue por SSR confirmado por requisição HTTP.
 Safari físico, auditoria AA completa e desempenho de produção ainda não executados.
+
+Integração: commit de implementação 34619bc confirmado em latest_commit_sha do
+Lovable após push na main. O projeto reportou out_of_credits; a URL de preview
+mostrou "Preview temporarily unavailable". Código sincronizado, preview hospedado
+não validado e aplicação não publicada. A revisão visual foi feita no servidor local.

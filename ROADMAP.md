@@ -57,6 +57,8 @@ Lovable: 867407c1-ba8d-4f30-a050-e71310970264. Supabase: ftrooxptrpdrqkrbzels.
 
 1. git pull --ff-only; ler AGENTS/ARCHITECTURE/DATABASE/SECURITY/CHANGELOG.
 2. O Lovable tem acesso, mas o agente ficou sem créditos; código pode continuar local.
+   Commit 34619bc foi sincronizado, mas a prévia hospedada retornou temporariamente
+   indisponível. Conferir a prévia no editor antes de declarar publicação.
 3. Gerar migrations pelo fluxo autorizado e aplicar no Supabase externo, sem Cloud novo.
 4. Testar permissões anon/usuário A/usuário B/editor/admin antes de qualquer escrita pública.
 5. Implementar Auth e CMS, depois repositórios de dados/slots de homepage.

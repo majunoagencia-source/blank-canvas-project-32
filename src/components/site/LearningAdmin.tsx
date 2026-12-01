@@ -535,7 +535,6 @@ function PlansAdmin() {
     name: z.string(),
     interval: z.enum(["month", "year"]),
     price_cents: z.number().nullable(),
-    stripe_price_id: z.string().nullable(),
     benefits: z.array(z.string()),
     active: z.boolean(),
   });
@@ -544,7 +543,6 @@ function PlansAdmin() {
   const [name, setName] = useState("");
   const [interval, setInterval] = useState<"month" | "year">("month");
   const [price, setPrice] = useState("");
-  const [provider, setProvider] = useState("");
   const [benefits, setBenefits] = useState("");
   const [active, setActive] = useState(false);
   const [message, setMessage] = useState("");
@@ -561,8 +559,8 @@ function PlansAdmin() {
     <section className="mt-14 border-t border-border pt-8">
       <h2 className="text-3xl">Configurar planos de teste</h2>
       <p className="mt-4 text-sm">
-        Preços e benefícios são decisões da administração. O ID Price vem do ambiente de testes
-        Stripe. Não insira chaves secretas neste formulário.
+        Preços e benefícios são decisões da administração. O provedor escolhido é Mercado Pago. A
+        integração de pagamentos está em preparação. Não insira chaves secretas neste formulário.
       </p>
       <label className="mt-5 block max-w-xl">
         Plano
@@ -579,7 +577,6 @@ function PlansAdmin() {
                 ? ""
                 : String(p.price_cents / 100),
             );
-            setProvider(p?.stripe_price_id ?? "");
             setBenefits(p?.benefits.join("\n") ?? "");
             setActive(p?.active ?? false);
           }}
@@ -602,7 +599,6 @@ function PlansAdmin() {
               name,
               interval,
               price_cents: price === "" ? null : Math.round(Number(price) * 100),
-              stripe_price_id: provider || null,
               benefits: benefits
                 .split("\n")
                 .map((b) => b.trim())
@@ -616,7 +612,7 @@ function PlansAdmin() {
             await load();
             setMessage("Plano salvo. Isso não ativa cobrança real.");
           } catch {
-            setMessage("Não foi possível salvar. Confira o ID de preço e suas permissões.");
+            setMessage("Não foi possível salvar. Confira os valores e suas permissões.");
           } finally {
             setBusy(false);
           }
@@ -652,15 +648,6 @@ function PlansAdmin() {
             step="0.01"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-          />
-        </label>
-        <label>
-          ID Price de teste
-          <input
-            className="form-input"
-            placeholder="price_…"
-            value={provider}
-            onChange={(e) => setProvider(e.target.value)}
           />
         </label>
         <label>

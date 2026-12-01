@@ -39,10 +39,19 @@ não declarar fluxo completo de e-mail validado. Pagamentos continuam desativado
 
 21 tabelas com RLS. Não há escrita de assinaturas por authenticated/anon. Funções
 de evento/throttle restritas a service_role. Conteúdo premium e storage são
-autorizados no banco com assinatura ativa dentro do período. Webhook confere corpo
-original, timestamp, HMAC e livemode=false; processamento transacional/idempotente.
-Checkout valida JWT, origem, plano e preço canônico no Stripe, com throttle.
+autorizados no banco com assinatura ativa dentro do período. Handler Mercado Pago
+atual responde 503 em todas as rotas e não processa notificações nem concede premium.
+Autenticação, reconciliação e checkout Mercado Pago ainda pendentes; ver BILLING.md.
 PDF privado com TTL curto; controle de download no leitor não é DRM. Upload exige
 licença/autoria, MIME, tamanho e cabeçalho PDF; inspeção antivírus ainda futura.
 Sem secrets de gateway: endpoint 503, sem concessão de premium. Segurança advisors
 não apontaram avisos na etapa; isso não equivale a auditoria de produção completa.
+
+
+## Mercado Pago — decisão vigente (01/12/2026)
+
+O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
+implementação histórica substituída. Checkout e portal antigos foram retirados;
+base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
+preparação, com etapas e credenciais pendentes descritas em BILLING.md.
+Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.

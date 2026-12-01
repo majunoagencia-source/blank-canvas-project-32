@@ -1,52 +1,40 @@
-# Gateway de assinaturas — testes
+# Pagamentos — Mercado Pago
 
-## Estado verificado
+Provedor escolhido pelo usuário em 01/12/2026. Stripe foi retirado da interface e do
+handler ativo. A integração Mercado Pago ainda NÃO está implementada de ponta a ponta.
+Checkout, cancelamento, histórico e concessão de acesso por pagamento estão bloqueados.
+Planos locais continuam editáveis; nenhum preço comercial foi inventado.
 
-Edge Function base-billing ativa no Supabase (v3 nesta entrega). Sem credenciais,
-POST /webhook respondeu HTTP 503. Nenhuma cobrança ou assinatura real foi criada.
-O código rejeita chaves sk_live e eventos livemode=true. A resposta de sucesso do
-checkout no frontend nunca concede premium; apenas eventos autenticados persistidos.
+## Próxima implementação
 
-## Configuração segura quando o usuário confirmar Stripe
+- Criar assinatura pendente por POST /preapproval, preço/periodicidade lidos no servidor.
+- Associar external_reference a uma intenção privada de checkout, com snapshot do plano.
+- Verificar x-signature com HMAC SHA-256 do manifesto data.id/request-id/ts.
+- Consultar assinatura, fatura e pagamento canônicos; autorização da assinatura sozinha
+  não comprova pagamento. Liberar premium apenas após pagamento aprovado e reconciliado.
+- Idempotência, validação de vendedor, moeda/valor, conta de teste e isolamento por usuário.
+- Cancelamento autenticado e histórico próprios; não existe aqui um portal implementado.
+- Testar renovação, atraso, duplicidade, replay e cancelamento antes de ativar.
 
-No projeto Supabase, Edge Functions → Secrets, configurar (não colar no chat/repo):
+Não identificar ambiente pelo prefixo do Access Token: a documentação de assinaturas
+permite APP_USR em credenciais de teste. Validar a conta/ambiente de teste no servidor.
 
-- STRIPE_SECRET_KEY: chave SECRETA do ambiente de testes, prefixo sk_test_.
-- STRIPE_WEBHOOK_SECRET: secret whsec_ do endpoint abaixo, no mesmo ambiente.
-- BASE_SITE_URL: origem HTTPS do app usado no teste, sem caminho/barra final.
+## Credenciais
 
-SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY são lidos somente no runtime da função.
-Não copiá-los para variáveis VITE_, código cliente, prompts, logs ou commits.
+Quando necessárias, configurar Access Token e segredo de webhook no painel seguro do
+Supabase. Nunca colar secrets no chat, frontend ou GitHub. BASE_SITE_URL deve ser a
+origem HTTPS do app. Credenciais ainda não foram configuradas ou validadas.
 
-Endpoint de webhook:
-https://ftrooxptrpdrqkrbzels.supabase.co/functions/v1/base-billing/webhook
+Endpoint reservado: https://ftrooxptrpdrqkrbzels.supabase.co/functions/v1/base-billing/webhook
+O handler responde 503 em todas as rotas enquanto esta implementação estiver bloqueada.
+Não retorna sucesso para notificações que não foram processadas.
 
-Eventos: customer.subscription.created, customer.subscription.updated e
-customer.subscription.deleted. API usada: 2026-11-18.endive. O endpoint tem
-verify_jwt=false porque autentica webhooks por HMAC do corpo original e, nos
-caminhos checkout/portal, verifica o JWT do usuário com Supabase Auth. Isso não
-abre acesso anônimo ao checkout. Há CORS exato, limite de payload e throttle no banco.
+## Referências oficiais
 
-Criar produtos/preços em TESTE e cadastrar os IDs Price em /gestao. Valor BRL e
-periodicidade locais são comparados com o preço do Stripe no servidor. Preços e
-benefícios são decisões do usuário; não foram inventados. Portal do cliente deve
-ser configurado no Stripe para cancelamento, histórico e mudanças de plano.
+- [Criar assinatura](https://www.mercadopago.com.br/developers/pt/reference/online-payments/subscriptions/create-preapproval/post)
+- [Webhooks](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/resources/notifications/webhooks)
+- [Credenciais](https://www.mercadopago.com.br/developers/pt/docs/subscriptions/additional-content/your-integrations/credentials)
 
-## Fluxos implementados, ainda sem validação fim a fim com provedor
-
-POST /checkout: usuário verificado, plano ativo lido do banco, preço validado no
-Stripe, throttle 30s e idempotency key. Retorna URL apenas do checkout Stripe.
-POST /portal: usuário verificado, customer_id obtido de sua assinatura no banco.
-POST /webhook: raw body limitado, HMAC SHA-256, timestamp de 5 minutos, eventos
-idempotentes/transacionais, consulta canônica da assinatura e reconciliação de plano.
-
-28 testes unitários incluem corpo adulterado, assinatura falsa, replay e payload
-grande. SQL validou idempotência, anti-autopromoção, isolamento e acesso premium
-com fixtures revertidas. Isso não substitui o teste real de checkout/webhooks.
-
-## Pendências antes de produção
-
-Configurar secrets e site HTTPS acessível, testar cadastro/e-mail, primeira conta
-editorial, checkout, renovação, inadimplência, cancelamento, mudança de plano e cupons.
-Auditar impostos, LGPD e configuração comercial. Produção permanece bloqueada até
-nova implementação/revisão e autorização explícita de ativação de cobranças reais.
+O campo legado plans.stripe_price_id e migrations anteriores foram preservados para
+não apagar histórico. Não são usados pelo app. Os testes de assinatura Stripe ainda
+registram o algoritmo legado; não validam Mercado Pago e serão substituídos na integração.

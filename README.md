@@ -41,7 +41,7 @@ por operador autorizado após cadastro real. Nenhuma service role está no front
 ## Integrações e limites reais
 
 O endpoint base-billing foi implantado no Supabase, mas está bloqueado sem secrets.
-Somente sk_test é aceito e nenhum pagamento real está ativo. Ver BILLING.md.
+O provedor escolhido é Mercado Pago; integração em preparação, sem cobranças. Ver BILLING.md.
 Site URL/redirects/e-mail Auth ainda precisam validação operacional. Player de vídeo,
 quizzes/certificados, CMS de receitas e módulos de expansão continuam pendentes.
 Leitor PDF usa o navegador; página atual é informada manualmente. Não há DRM.
@@ -53,3 +53,12 @@ A prévia hospedada do Lovable estava indisponível e o agente sem créditos. Co
 podem seguir pelo Codex e GitHub; verificar SHA remoto não significa publicação.
 
 Leia ROADMAP.md para a sequência de retomada e SECURITY.md antes de expor dados.
+
+
+## Mercado Pago — decisão vigente (01/12/2026)
+
+O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
+implementação histórica substituída. Checkout e portal antigos foram retirados;
+base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
+preparação, com etapas e credenciais pendentes descritas em BILLING.md.
+Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.

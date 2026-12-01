@@ -10,7 +10,6 @@ const planSchema = z.object({
   interval: z.enum(["month", "year"]),
   price_cents: z.number().nullable(),
   benefits: z.array(z.string()),
-  stripe_price_id: z.string().nullable(),
 });
 export const Route = createFileRoute("/clube")({
   loader: async () => {
@@ -47,7 +46,6 @@ function ClubPage() {
     { status: string; current_period_end: string }[]
   >([]);
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
   useEffect(() => {
     let active = true;
     setSubscriptions([]);
@@ -73,39 +71,16 @@ function ClubPage() {
       active = false;
     };
   }, [user]);
-  async function billing(path: string, body: Record<string, string>) {
-    setBusy(true);
-    setMessage("");
-    try {
-      const { data, error } = await getSupabase().functions.invoke(`base-billing/${path}`, {
-        body,
-      });
-      if (error)
-        throw new Error(
-          "O gateway de testes ainda não foi configurado ou não está disponível. Nenhuma assinatura foi concedida.",
-        );
-      const result = z.object({ url: z.url(), test_mode: z.literal(true) }).parse(data);
-      const target = new URL(result.url);
-      if (!["checkout.stripe.com", "billing.stripe.com"].includes(target.hostname))
-        throw new Error("Endereço de pagamento inválido.");
-      window.location.assign(result.url);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Não foi possível continuar.");
-    } finally {
-      setBusy(false);
-    }
-  }
   return (
     <main className="editorial-wrap section-space">
       <p className="eyebrow text-terracotta-strong">Clube BASE</p>
       <h1 className="mt-3 text-5xl text-forest">Curiosidade é o que nos reúne.</h1>
       <p className="mt-5 max-w-2xl leading-relaxed">
-        Uma assinatura para ampliar o acesso ao conhecimento. A integração está em ambiente de
-        testes; cobranças reais estão bloqueadas.
+        Uma assinatura para ampliar o acesso ao conhecimento. Pagamentos pelo Mercado Pago estão em
+        preparação; as assinaturas ainda não estão disponíveis.
       </p>
       <p className="mt-5 border-l-2 border-terracotta pl-4 text-sm">
-        Credenciais de teste e configuração do gateway ainda pendentes. A confirmação de checkout no
-        navegador nunca concede acesso premium.
+        O lançamento das assinaturas será informado aqui após a validação dos pagamentos.
       </p>
       <p role="status" className="mt-5">
         {message}
@@ -133,13 +108,8 @@ function ClubPage() {
                 ))}
               </ul>
               {user ? (
-                <button
-                  type="button"
-                  disabled={busy || !plan.stripe_price_id}
-                  className="editorial-button"
-                  onClick={() => void billing("checkout", { plan_id: plan.id })}
-                >
-                  Abrir checkout de teste
+                <button type="button" disabled className="editorial-button">
+                  Assinaturas em breve
                 </button>
               ) : (
                 <Link to="/conta" className="editorial-button">
@@ -158,27 +128,14 @@ function ClubPage() {
         <section className="mt-12 border-t border-border pt-7">
           <h2 className="text-3xl">Minha assinatura</h2>
           {subscriptions.length ? (
-            <>
-              <ul className="mt-5">
-                {subscriptions.map((s, i) => (
-                  <li key={i}>
-                    {s.status} · período até{" "}
-                    {new Date(s.current_period_end).toLocaleDateString("pt-BR")}
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className="editorial-button mt-5"
-                disabled={busy}
-                onClick={() => void billing("portal", {})}
-              >
-                Gerenciar assinatura de teste
-              </button>
-              <p className="mt-4 text-sm">
-                Cancelamento e histórico ficam no portal seguro do provedor, após configuração.
-              </p>
-            </>
+            <ul className="mt-5">
+              {subscriptions.map((s, i) => (
+                <li key={i}>
+                  {s.status} · período até{" "}
+                  {new Date(s.current_period_end).toLocaleDateString("pt-BR")}
+                </li>
+              ))}
+            </ul>
           ) : (
             <p className="mt-5">Você não possui assinatura registrada.</p>
           )}

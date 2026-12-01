@@ -76,3 +76,12 @@ Premium validado pela assinatura no banco, não por metadata editável.
 RPCs reserve_checkout e apply_subscription_event são exclusivas de service_role;
 não podem ser chamadas por membro/anon. Testes learning-billing.sql passaram com
 rollback: acesso premium, storage, isolamento, throttle e evento duplicado.
+
+
+## Mercado Pago — decisão vigente (01/12/2026)
+
+O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
+implementação histórica substituída. Checkout e portal antigos foram retirados;
+base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
+preparação, com etapas e credenciais pendentes descritas em BILLING.md.
+Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.

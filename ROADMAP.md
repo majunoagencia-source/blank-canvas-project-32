@@ -14,14 +14,14 @@ main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e7131097026
 - Compras agregadas por unidade e listas privadas; oito calculadoras com resultados privados.
 - Academia: catálogo, cursos/módulos/aulas de texto e progresso. Gestão em /gestao.
 - Biblioteca: upload PDF autorizado, bucket privado, URL temporária e marcador manual.
-- Planos configuráveis e Clube. Endpoint de checkout/portal/webhook implantado,
-  somente teste, BLOQUEADO por ausência de secrets. Nenhum pagamento real foi feito.
+- Planos configuráveis e Clube. Endpoint de pagamentos bloqueado durante substituição
+  por Mercado Pago. Checkout/webhook/cancelamento ainda pendentes. Nenhum pagamento real.
 - 21 tabelas com RLS, seis migrations alinhadas ao histórico remoto; duas buckets.
 - 28 testes unitários e testes SQL de isolamento/premium/idempotência passaram.
 
 ## Dependências externas atuais
 
-- Gateway: pergunta enviada ao usuário sobre Stripe em testes; não pedir chaves no chat.
+- Gateway: Mercado Pago escolhido; implementar conforme BILLING.md, sem pedir chaves no chat.
   Ver BILLING.md. Sem secrets, endpoint responde 503 e não concede acesso.
 - Auth: configurar/validar Site URL, redirects e e-mail/SMTP antes da produção.
 - Nenhum administrador foi autoatribuído. Após cadastro real, operador autorizado
@@ -49,8 +49,8 @@ main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e7131097026
 ## Próxima sessão: ordem exata
 
 1. git pull --ff-only; ler AGENTS, README, DATABASE, SECURITY e BILLING.
-2. Conferir resposta do usuário sobre o gateway; configurar secrets via painel seguro.
-3. Configurar preços reais de TESTE no Stripe e planos correspondentes, sem inventar
+2. Implementar Mercado Pago conforme BILLING.md; configurar secrets via painel seguro quando necessário.
+3. Configurar ambiente de TESTE Mercado Pago e planos correspondentes, sem inventar
    valores comerciais. Testar checkout, eventos, duplicidade, renovação, falha/cancelamento.
 4. Se ainda faltarem credenciais, continuar os módulos editoriais restantes sem
    declarar pagamentos ativos. Não ligar produção ou IA automaticamente.
@@ -59,3 +59,12 @@ main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e7131097026
 
 Não reescrever commits publicados nem resetar banco. As tabelas estão vazias de
 conteúdo de produção: fixtures SQL foram revertidas. Nenhuma conta falsa foi mantida.
+
+
+## Mercado Pago — decisão vigente (01/12/2026)
+
+O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
+implementação histórica substituída. Checkout e portal antigos foram retirados;
+base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
+preparação, com etapas e credenciais pendentes descritas em BILLING.md.
+Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.

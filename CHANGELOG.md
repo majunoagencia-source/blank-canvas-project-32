@@ -60,3 +60,11 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Catálogos e telas de acesso restrito verificados no Chromium. Sem materiais ou
   preços de produção inventados. Player/quizzes/certificados seguem pendentes.
 - Gateway aguarda confirmação/configuração do usuário; nunca pedir chave no chat.
+
+
+## 0.4.1 — Mercado Pago escolhido
+
+- Retirada do checkout/portal Stripe e do campo Price na gestão de planos.
+- Handler de pagamentos bloqueado durante substituição por Mercado Pago.
+- Clube informa assinaturas futuras; documentação registra integração ainda pendente.
+- Sem mudanças destrutivas no banco ou cobrança real.

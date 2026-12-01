@@ -47,4 +47,13 @@ e autorizadas por RLS. /gestao gerencia curso/módulo/aula, upload com licença 
 Vídeo é link HTTPS autorizado; player especializado e certificados ainda pendentes.
 Biblioteca usa bucket privado, signed URL 120s e registro manual de página/marcador.
 Edge billing isolada em edge/base-billing, com imports npm fixos e secrets somente
-no runtime. Ver BILLING.md; verify_jwt=false compensa com HMAC/JWT próprios por rota.
+no runtime. Ver BILLING.md. Handler atual responde 503; HMAC/JWT Mercado Pago pendentes.
+
+
+## Mercado Pago — decisão vigente (01/12/2026)
+
+O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
+implementação histórica substituída. Checkout e portal antigos foram retirados;
+base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
+preparação, com etapas e credenciais pendentes descritas em BILLING.md.
+Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.

@@ -53,3 +53,6 @@ de demonstração é explícito. Cursos, pagamentos e uploads permanecem pendent
 Antes do lançamento: configurar/validar Site URL, redirects, SMTP e envio real de
 confirmação/recuperação. Nenhuma credencial administrativa foi colocada no código.
 Ver DATABASE.md para tabelas, migrations, RLS e atribuição segura de primeiro operador.
+
+Ferramentas em /ferramentas; listas em /compras; preparo guiado em /cozinha/$slug.
+Cronômetros dependem do navegador e não substituem verificação no equipamento.

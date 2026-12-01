@@ -55,6 +55,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/ferramentas" className="hover:text-gold">
+                  Ferramentas
+                </Link>
+              </li>
+              <li>
+                <Link to="/compras" search={{ r: "" }} className="hover:text-gold">
+                  Lista de compras
+                </Link>
+              </li>
+              <li>
                 <Link to="/conta" className="hover:text-gold">
                   Minha conta
                 </Link>

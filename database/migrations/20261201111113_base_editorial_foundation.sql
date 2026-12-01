@@ -145,4 +145,3 @@ create policy collection_items_owner on public.collection_items for all to authe
  select 1 from public.collections c where c.id=collection_id and c.owner_id=(select auth.uid()))) with check(exists(
  select 1 from public.collections c where c.id=collection_id and c.owner_id=(select auth.uid())));
 create policy audit_staff on public.audit_logs for select to authenticated using((select base_private.has_role(array['admin','superadmin'])));
-

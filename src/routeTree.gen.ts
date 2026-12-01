@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as ComprasRouteImport } from './routes/compras'
 import { Route as ContaRouteImport } from './routes/conta'
+import { Route as FerramentasRouteImport } from './routes/ferramentas'
 import { Route as ArtigosSlugRouteImport } from './routes/artigos.$slug'
+import { Route as CozinhaSlugRouteImport } from './routes/cozinha.$slug'
 import { Route as DicionarioIndexRouteImport } from './routes/dicionario.index'
 import { Route as DicionarioSlugRouteImport } from './routes/dicionario.$slug'
 import { Route as ReceitasSlugRouteImport } from './routes/receitas.$slug'
@@ -34,14 +37,29 @@ const BuscaRoute = BuscaRouteImport.update({
   path: '/busca',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComprasRoute = ComprasRouteImport.update({
+  id: '/compras',
+  path: '/compras',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContaRoute = ContaRouteImport.update({
   id: '/conta',
   path: '/conta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FerramentasRoute = FerramentasRouteImport.update({
+  id: '/ferramentas',
+  path: '/ferramentas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtigosSlugRoute = ArtigosSlugRouteImport.update({
   id: '/artigos/$slug',
   path: '/artigos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CozinhaSlugRoute = CozinhaSlugRouteImport.update({
+  id: '/cozinha/$slug',
+  path: '/cozinha/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DicionarioIndexRoute = DicionarioIndexRouteImport.update({
@@ -69,8 +87,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/busca': typeof BuscaRoute
+  '/compras': typeof ComprasRoute
   '/conta': typeof ContaRoute
+  '/ferramentas': typeof FerramentasRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
+  '/cozinha/$slug': typeof CozinhaSlugRoute
   '/dicionario/$slug': typeof DicionarioSlugRoute
   '/receitas/$slug': typeof ReceitasSlugRoute
   '/secao/$slug': typeof SecaoSlugRoute
@@ -80,8 +101,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/busca': typeof BuscaRoute
+  '/compras': typeof ComprasRoute
   '/conta': typeof ContaRoute
+  '/ferramentas': typeof FerramentasRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
+  '/cozinha/$slug': typeof CozinhaSlugRoute
   '/dicionario/$slug': typeof DicionarioSlugRoute
   '/receitas/$slug': typeof ReceitasSlugRoute
   '/secao/$slug': typeof SecaoSlugRoute
@@ -92,8 +116,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/busca': typeof BuscaRoute
+  '/compras': typeof ComprasRoute
   '/conta': typeof ContaRoute
+  '/ferramentas': typeof FerramentasRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
+  '/cozinha/$slug': typeof CozinhaSlugRoute
   '/dicionario/$slug': typeof DicionarioSlugRoute
   '/receitas/$slug': typeof ReceitasSlugRoute
   '/secao/$slug': typeof SecaoSlugRoute
@@ -105,8 +132,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/busca'
+    | '/compras'
     | '/conta'
+    | '/ferramentas'
     | '/artigos/$slug'
+    | '/cozinha/$slug'
     | '/dicionario/$slug'
     | '/receitas/$slug'
     | '/secao/$slug'
@@ -116,8 +146,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/busca'
+    | '/compras'
     | '/conta'
+    | '/ferramentas'
     | '/artigos/$slug'
+    | '/cozinha/$slug'
     | '/dicionario/$slug'
     | '/receitas/$slug'
     | '/secao/$slug'
@@ -127,8 +160,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/busca'
+    | '/compras'
     | '/conta'
+    | '/ferramentas'
     | '/artigos/$slug'
+    | '/cozinha/$slug'
     | '/dicionario/$slug'
     | '/receitas/$slug'
     | '/secao/$slug'
@@ -139,8 +175,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   BuscaRoute: typeof BuscaRoute
+  ComprasRoute: typeof ComprasRoute
   ContaRoute: typeof ContaRoute
+  FerramentasRoute: typeof FerramentasRoute
   ArtigosSlugRoute: typeof ArtigosSlugRoute
+  CozinhaSlugRoute: typeof CozinhaSlugRoute
   DicionarioSlugRoute: typeof DicionarioSlugRoute
   ReceitasSlugRoute: typeof ReceitasSlugRoute
   SecaoSlugRoute: typeof SecaoSlugRoute
@@ -170,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuscaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compras': {
+      id: '/compras'
+      path: '/compras'
+      fullPath: '/compras'
+      preLoaderRoute: typeof ComprasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/conta': {
       id: '/conta'
       path: '/conta'
@@ -177,11 +223,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ferramentas': {
+      id: '/ferramentas'
+      path: '/ferramentas'
+      fullPath: '/ferramentas'
+      preLoaderRoute: typeof FerramentasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artigos/$slug': {
       id: '/artigos/$slug'
       path: '/artigos/$slug'
       fullPath: '/artigos/$slug'
       preLoaderRoute: typeof ArtigosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cozinha/$slug': {
+      id: '/cozinha/$slug'
+      path: '/cozinha/$slug'
+      fullPath: '/cozinha/$slug'
+      preLoaderRoute: typeof CozinhaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dicionario/': {
@@ -219,8 +279,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   BuscaRoute: BuscaRoute,
+  ComprasRoute: ComprasRoute,
   ContaRoute: ContaRoute,
+  FerramentasRoute: FerramentasRoute,
   ArtigosSlugRoute: ArtigosSlugRoute,
+  CozinhaSlugRoute: CozinhaSlugRoute,
   DicionarioSlugRoute: DicionarioSlugRoute,
   ReceitasSlugRoute: ReceitasSlugRoute,
   SecaoSlugRoute: SecaoSlugRoute,

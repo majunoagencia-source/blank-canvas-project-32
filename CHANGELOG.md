@@ -33,3 +33,18 @@ não validado e aplicação não publicada. A revisão visual foi feita no servi
 - 19 testes unitários passaram, TypeScript/lint sem erros e build compilado.
 - Pendentes: administrador inicial, e-mail/redirects operacionais, editor rico/upload,
   receitas no CMS, SSR autenticado caso necessário, cursos/biblioteca/pagamentos.
+
+## Etapa 0.3 — Cozinha e ferramentas
+
+Modo Cozinha com uma etapa por tela, progresso local, checklist, cronômetros
+simultâneos persistidos por prazo absoluto e Wake Lock quando suportado. Não há
+voz nem imagens específicas de etapas ainda. Compras agrupam receitas e unidades
+compatíveis; listas locais e cópias privadas na conta. Oito calculadoras com fórmula
+visível e referências: hidratação, padeiro, CMV, preço pela meta, rendimento, fatores
+de correção/cocção e volume-massa por densidade informada. Resultados salvos são
+privados. Impressão usa o navegador; gerador próprio de ficha técnica PDF pendente.
+
+Migration base_member_utilities aplicada e versionada, com RLS testada por usuário.
+25 testes passaram; tipagem/lint sem erros e build compilado. Navegador confirmou
+70% em 700g/1000g, restauração de etapa após recarregar e lista de compras preenchida.
+Pagamentos, cursos e acervo continuam em desenvolvimento.

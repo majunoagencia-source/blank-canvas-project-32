@@ -35,3 +35,7 @@ privada. Autor envia para revisão; editor aprova/publica/agendada por published
 Homepage, seções, artigo e busca usam publicações reais via cliente público no SSR,
 sem sessão persistente. Premium é excluído. Falha do serviço é indicada explicitamente,
 e a edição de apresentação local permanece acessível. SEO individual do CMS é usado.
+
+KitchenMode persiste progresso e timers no navegador; prazo absoluto evita contagem
+incorreta após suspensão. kitchen.ts agrupa compras sem converter massa em volume.
+Calculadoras puras em calculators.ts, testadas com valores e limites físicos.

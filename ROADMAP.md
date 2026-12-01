@@ -76,3 +76,18 @@ Ainda validar: e-mail/redirects, primeiro administrador por operador autorizado,
 fluxos privados completos com conta real, Safari/iPhone. Não usar contas de teste
 como membros reais nem elevar automaticamente o primeiro cadastro.
 Próximo: Modo Cozinha, compras e ferramentas; depois ensino/acervo/planos em teste.
+
+## Etapa 0.3 — Cozinha e ferramentas
+
+Modo Cozinha com uma etapa por tela, progresso local, checklist, cronômetros
+simultâneos persistidos por prazo absoluto e Wake Lock quando suportado. Não há
+voz nem imagens específicas de etapas ainda. Compras agrupam receitas e unidades
+compatíveis; listas locais e cópias privadas na conta. Oito calculadoras com fórmula
+visível e referências: hidratação, padeiro, CMV, preço pela meta, rendimento, fatores
+de correção/cocção e volume-massa por densidade informada. Resultados salvos são
+privados. Impressão usa o navegador; gerador próprio de ficha técnica PDF pendente.
+
+Migration base_member_utilities aplicada e versionada, com RLS testada por usuário.
+25 testes passaram; tipagem/lint sem erros e build compilado. Navegador confirmou
+70% em 700g/1000g, restauração de etapa após recarregar e lista de compras preenchida.
+Pagamentos, cursos e acervo continuam em desenvolvimento.

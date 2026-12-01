@@ -11,4 +11,3 @@ $$;
 revoke all on function base_private.valid_article_body(jsonb) from public,anon;
 grant execute on function base_private.valid_article_body(jsonb) to authenticated,service_role;
 alter table public.articles add constraint articles_body_contract check(base_private.valid_article_body(body));
-

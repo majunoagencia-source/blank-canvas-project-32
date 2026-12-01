@@ -60,3 +60,7 @@ Nenhum primeiro administrador foi autoatribuído. Após existir uma conta real, 
 operador autorizado usa o UUID correto em public.user_roles para atribuir superadmin.
 Não usar e-mail para autorização nem conceder papel ao primeiro cadastro público.
 Antes de novo deploy conferir migrations remotas; não reexecutar nem resetar banco.
+
+Etapa 0.3: shopping_lists e tool_results criadas com RLS de proprietário, índices
+e limites de payload. Teste database/tests/member-utilities.sql passou com rollback.
+Total atual: onze tabelas. Histórico remoto contém cinco migrations.

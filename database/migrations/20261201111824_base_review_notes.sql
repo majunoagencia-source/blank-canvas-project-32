@@ -16,4 +16,3 @@ create policy reviews_create on public.article_reviews for insert to authenticat
 create policy reviews_update on public.article_reviews for update to authenticated using(
  (select base_private.has_role(array['admin','superadmin','editor']))) with check(
  (select base_private.has_role(array['admin','superadmin','editor'])));
-

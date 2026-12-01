@@ -19,4 +19,3 @@ begin
 end $$;
 revoke all on function public.save_editorial_article(uuid,jsonb,text) from public,anon;
 grant execute on function public.save_editorial_article(uuid,jsonb,text) to authenticated;
-

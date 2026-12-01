@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { getRecipe } from "@/content/recipes";
 import { clampServings, formatQuantity, scaleQuantity } from "@/lib/scale";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -61,6 +61,21 @@ function RecipePage() {
       <p className="mt-4 text-lg text-muted-foreground">{r.dek}</p>
       <div className="mt-5">
         <FavoriteButton kind="receita" slug={r.slug} title={r.title} />
+      </div>
+      <div className="mt-7 flex flex-wrap gap-5">
+        <Link className="editorial-button" to="/cozinha/$slug" params={{ slug: r.slug }}>
+          Abrir Modo Cozinha
+        </Link>
+        <Link
+          className="text-link self-center"
+          to="/compras"
+          search={{ r: `${r.slug}:${servings}` }}
+        >
+          Gerar lista de compras
+        </Link>
+        <button type="button" className="text-link" onClick={() => window.print()}>
+          Imprimir receita
+        </button>
       </div>
       <img
         src={r.image.src}

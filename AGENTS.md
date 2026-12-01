@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,16 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## BASE — continuidade
+
+Leia ROADMAP/ARCHITECTURE/DATABASE/SECURITY antes de alterar. Repositório correto:
+majunoagencia-source/blank-canvas-project-32, main. Não usar o repo base anterior.
+Supabase ftrooxptrpdrqkrbzels; Lovable 867407c1-ba8d-4f30-a050-e71310970264.
+Não criar outro app/banco. Use Bun e lockfile, preserve SSR/rotas geradas.
+Visual editorial verde/creme; fotos locais; recursos futuros claramente rotulados.
+Não simular newsletter, entrevistas, métricas, usuários ou pagamentos reais.
+Cada entrega: lint, tipos, testes, build, commit/push; verificar latest_commit_sha
+no Lovable. Publicação e sincronização são estados distintos. Atualizar docs.

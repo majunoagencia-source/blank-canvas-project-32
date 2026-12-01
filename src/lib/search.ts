@@ -9,7 +9,11 @@ export type SearchResult =
 
 /** Remove acentos e caixa para comparação ("Dendê" ~ "dende"). */
 export function normalize(text: string): string {
-  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 }
 
 type Indexed = { result: SearchResult; title: string; body: string };
@@ -34,7 +38,9 @@ const index: Indexed[] = [
 
 /** Todas as palavras da busca precisam aparecer; título pesa mais que corpo. */
 export function search(query: string, limit = 20): SearchResult[] {
-  const words = normalize(query).split(/\s+/).filter((w) => w.length > 0);
+  const words = normalize(query)
+    .split(/\s+/)
+    .filter((w) => w.length > 0);
   if (words.length === 0) return [];
   const scored: { r: SearchResult; score: number }[] = [];
   for (const item of index) {
@@ -52,7 +58,10 @@ export function search(query: string, limit = 20): SearchResult[] {
     }
     if (all) scored.push({ r: item.result, score });
   }
-  return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((s) => s.r);
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((s) => s.r);
 }
 
 export const kindLabel: Record<SearchResult["kind"], string> = {

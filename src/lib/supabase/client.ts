@@ -11,6 +11,11 @@ const FALLBACK_PUBLISHABLE_KEY = "sb_publishable_Wqj2MVBODCHByod9F7cvUA_3ACiLFKL
 let client: SupabaseClient | undefined;
 
 export function getSupabase(): SupabaseClient {
+  if (typeof window === "undefined") {
+    throw new Error(
+      "O cliente de navegador não pode compartilhar sessões no servidor. Use um cliente por requisição para SSR autenticado.",
+    );
+  }
   if (!client) {
     const url = import.meta.env["VITE_SUPABASE_URL"] ?? FALLBACK_URL;
     const key = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] ?? FALLBACK_PUBLISHABLE_KEY;

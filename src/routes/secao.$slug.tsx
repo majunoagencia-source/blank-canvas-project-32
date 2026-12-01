@@ -4,16 +4,62 @@ import { articles } from "@/content/articles";
 import { recipes } from "@/content/recipes";
 import { ResultLink } from "@/components/site/ResultLink";
 export const Route = createFileRoute("/secao/$slug")({
-  loader: ({ params }) => { const s = getSection(params.slug); if (!s) throw notFound(); return s; },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.name} — BASE` : "Seção — BASE" }, { name: "description", content: loaderData?.description ?? "" }, { property: "og:title", content: loaderData?.name ?? "BASE" }, { property: "og:description", content: loaderData?.description ?? "" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  loader: ({ params }) => {
+    const s = getSection(params.slug);
+    if (!s) throw notFound();
+    return s;
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData ? `${loaderData.name} — BASE` : "Seção — BASE" },
+      { name: "description", content: loaderData?.description ?? "" },
+      { property: "og:title", content: loaderData?.name ?? "BASE" },
+      { property: "og:description", content: loaderData?.description ?? "" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   notFoundComponent: () => <main className="p-20 text-center">Seção não encontrada.</main>,
   errorComponent: () => <main className="p-20 text-center">Erro ao carregar.</main>,
-  component: () => { const s = Route.useLoaderData();
-    const items = s.slug === "receitas" ? recipes.map((r) => ({ kind: "receita" as const, slug: r.slug, title: r.title, summary: r.dek })) : articles.filter((a) => a.section === s.slug).map((a) => ({ kind: "artigo" as const, slug: a.slug, title: a.title, summary: a.dek }));
+  component: function SectionPage() {
+    const s = Route.useLoaderData();
+    const items =
+      s.slug === "receitas"
+        ? recipes.map((r) => ({
+            kind: "receita" as const,
+            slug: r.slug,
+            title: r.title,
+            summary: r.dek,
+          }))
+        : articles
+            .filter((a) => a.section === s.slug)
+            .map((a) => ({
+              kind: "artigo" as const,
+              slug: a.slug,
+              title: a.title,
+              summary: a.dek,
+            }));
     return (
-    <main className="mx-auto max-w-4xl px-5 py-12">
-      <h1 className="text-5xl">{s.name}</h1><p className="mt-4 text-lg text-muted-foreground">{s.description}</p>
-      {s.status === "futuro" ? <p className="mt-8 border-l-2 border-gold bg-muted p-4">Recurso futuro, previsto para a {s.phase}. Ainda não disponível.</p> :
-      <ul className="mt-8 divide-y divide-border">{items.map((r) => <li key={r.slug}><ResultLink result={r} className="block py-4"><span className="block font-serif text-2xl">{r.title}</span><span className="text-sm text-muted-foreground">{r.summary}</span></ResultLink></li>)}</ul>}
-    </main>); },
+      <main className="mx-auto max-w-4xl px-5 py-12">
+        <h1 className="text-5xl">{s.name}</h1>
+        <p className="mt-4 text-lg text-muted-foreground">{s.description}</p>
+        {s.status === "futuro" ? (
+          <p className="mt-8 border-l-2 border-gold bg-muted p-4">
+            Recurso futuro, previsto para a {s.phase}. Ainda não disponível.
+          </p>
+        ) : (
+          <ul className="mt-8 divide-y divide-border">
+            {items.map((r) => (
+              <li key={r.slug}>
+                <ResultLink result={r} className="block py-4">
+                  <span className="block font-serif text-2xl">{r.title}</span>
+                  <span className="text-sm text-muted-foreground">{r.summary}</span>
+                </ResultLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    );
+  },
 });

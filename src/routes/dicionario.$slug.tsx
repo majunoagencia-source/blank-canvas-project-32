@@ -1,16 +1,47 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getTerm } from "@/content/dictionary";
 export const Route = createFileRoute("/dicionario/$slug")({
-  loader: ({ params }) => { const t = getTerm(params.slug); if (!t) throw notFound(); return t; },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.term} — Dicionário BASE` : "Termo — BASE" }, { name: "description", content: loaderData?.short ?? "" }, { property: "og:title", content: loaderData?.term ?? "BASE" }, { property: "og:description", content: loaderData?.short ?? "" }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] }),
+  loader: ({ params }) => {
+    const t = getTerm(params.slug);
+    if (!t) throw notFound();
+    return t;
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData ? `${loaderData.term} — Dicionário BASE` : "Termo — BASE" },
+      { name: "description", content: loaderData?.short ?? "" },
+      { property: "og:title", content: loaderData?.term ?? "BASE" },
+      { property: "og:description", content: loaderData?.short ?? "" },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   notFoundComponent: () => <main className="p-20 text-center">Termo não encontrado.</main>,
   errorComponent: () => <main className="p-20 text-center">Erro ao carregar.</main>,
-  component: () => { const t = Route.useLoaderData(); return (
-    <main className="mx-auto max-w-2xl px-5 py-12">
-      <Link to="/dicionario" className="text-sm">← Dicionário</Link>
-      <p className="eyebrow mt-6 text-terracotta-strong">{t.category}</p>
-      <h1 className="mt-2 text-5xl">{t.term}</h1>
-      <div className="mt-6 space-y-4 text-lg">{t.definition.map((d) => <p key={d}>{d}</p>)}</div>
-      <ul className="mt-8 flex flex-wrap gap-3">{t.related.map((s) => <li key={s}><Link to="/dicionario/$slug" params={{ slug: s }} className="underline">{s}</Link></li>)}</ul>
-    </main>); },
+  component: function TermPage() {
+    const t = Route.useLoaderData();
+    return (
+      <main className="mx-auto max-w-2xl px-5 py-12">
+        <Link to="/dicionario" className="text-sm">
+          Voltar ao dicionário
+        </Link>
+        <p className="eyebrow mt-6 text-terracotta-strong">{t.category}</p>
+        <h1 className="mt-2 text-5xl">{t.term}</h1>
+        <div className="mt-6 space-y-4 text-lg">
+          {t.definition.map((d) => (
+            <p key={d}>{d}</p>
+          ))}
+        </div>
+        <ul className="mt-8 flex flex-wrap gap-3">
+          {t.related.map((s) => (
+            <li key={s}>
+              <Link to="/dicionario/$slug" params={{ slug: s }} className="underline">
+                {s}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    );
+  },
 });

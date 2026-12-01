@@ -19,17 +19,29 @@ export const recipes: Recipe[] = [
       { id: "leite", quantity: 240, unit: "ml", name: "leite integral" },
       { id: "oleo", quantity: 120, unit: "ml", name: "óleo neutro" },
       { id: "agua", quantity: 60, unit: "ml", name: "água" },
-      { id: "ovos", quantity: 2, unit: "un", name: "ovos grandes", note: "em temperatura ambiente" },
+      {
+        id: "ovos",
+        quantity: 2,
+        unit: "un",
+        name: "ovos grandes",
+        note: "em temperatura ambiente",
+      },
       { id: "queijo", quantity: 200, unit: "g", name: "queijo meia-cura ralado" },
       { id: "sal", quantity: 10, unit: "g", name: "sal" },
       { id: "untar", quantity: null, unit: "", name: "óleo para untar as mãos", note: "a gosto" },
     ],
     steps: [
       { id: "s1", text: "Misture os dois polvilhos e o sal em uma tigela grande." },
-      { id: "s2", text: "Aqueça leite, óleo e água até ferver e despeje sobre o polvilho, mexendo com colher. Isso é a escaldadura: parte do amido gelatiniza." },
+      {
+        id: "s2",
+        text: "Aqueça leite, óleo e água até ferver e despeje sobre o polvilho, mexendo com colher. Isso é a escaldadura: parte do amido gelatiniza.",
+      },
       { id: "s3", text: "Deixe amornar até conseguir tocar a massa, cerca de 10 minutos." },
       { id: "s4", text: "Acrescente os ovos um a um, sovando até a massa ficar lisa e elástica." },
-      { id: "s5", text: "Incorpore o queijo ralado. Com as mãos untadas, modele bolinhas de cerca de 3 cm." },
+      {
+        id: "s5",
+        text: "Incorpore o queijo ralado. Com as mãos untadas, modele bolinhas de cerca de 3 cm.",
+      },
       { id: "s6", text: "Asse em forno preaquecido a 200 °C por 20 a 25 minutos, até dourar." },
     ],
     notes: [

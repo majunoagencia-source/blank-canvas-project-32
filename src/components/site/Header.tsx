@@ -16,7 +16,8 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs">
           <p className="min-w-0 truncate">Edição de apresentação · conteúdo demonstrativo</p>
           <Link to="/conta" className="inline-flex shrink-0 items-center gap-1.5 hover:text-gold">
-            <User className="size-3.5" aria-hidden /> Conta <span className="opacity-75">(em breve)</span>
+            <User className="size-3.5" aria-hidden /> Conta{" "}
+            <span className="opacity-75">(em breve)</span>
           </Link>
         </div>
       </div>
@@ -31,7 +32,11 @@ export function Header() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           >
-            {menuOpen ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
+            {menuOpen ? (
+              <X className="size-6" aria-hidden />
+            ) : (
+              <Menu className="size-6" aria-hidden />
+            )}
           </button>
           <div className="text-center">
             <Logo />
@@ -51,17 +56,31 @@ export function Header() {
           </button>
         </div>
 
-        <nav aria-label="Seções principais" className="hidden border-y border-foreground/80 md:block">
+        <nav
+          aria-label="Seções principais"
+          className="hidden border-y border-foreground/80 md:block"
+        >
           <ul className="flex flex-wrap justify-center gap-x-8 py-3 text-sm tracking-wide">
             {mainNav.map((n) => (
               <li key={n.slug}>
-                <Link to="/secao/$slug" params={{ slug: n.slug }} className="hover:text-terracotta-strong" activeProps={{ className: "text-terracotta-strong" }}>
+                <Link
+                  to="/secao/$slug"
+                  params={{ slug: n.slug }}
+                  className="hover:text-terracotta-strong"
+                  activeProps={{ className: "text-terracotta-strong" }}
+                >
                   {n.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/dicionario" className="hover:text-terracotta-strong" activeProps={{ className: "text-terracotta-strong" }}>Dicionário</Link>
+              <Link
+                to="/dicionario"
+                className="hover:text-terracotta-strong"
+                activeProps={{ className: "text-terracotta-strong" }}
+              >
+                Dicionário
+              </Link>
             </li>
           </ul>
         </nav>
@@ -72,11 +91,24 @@ export function Header() {
           <ul className="divide-y divide-border px-5">
             {mainNav.map((n) => (
               <li key={n.slug}>
-                <Link to="/secao/$slug" params={{ slug: n.slug }} onClick={() => setMenuOpen(false)} className="block py-3 font-serif text-xl">{n.label}</Link>
+                <Link
+                  to="/secao/$slug"
+                  params={{ slug: n.slug }}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-3 font-serif text-xl"
+                >
+                  {n.label}
+                </Link>
               </li>
             ))}
             <li>
-              <Link to="/dicionario" onClick={() => setMenuOpen(false)} className="block py-3 font-serif text-xl">Dicionário</Link>
+              <Link
+                to="/dicionario"
+                onClick={() => setMenuOpen(false)}
+                className="block py-3 font-serif text-xl"
+              >
+                Dicionário
+              </Link>
             </li>
           </ul>
         </nav>

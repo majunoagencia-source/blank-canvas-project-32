@@ -32,7 +32,9 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
           className="flex items-center gap-3 border-b border-foreground/40 pb-2"
         >
           <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-          <label htmlFor="busca-global" className="sr-only">Buscar na BASE</label>
+          <label htmlFor="busca-global" className="sr-only">
+            Buscar na BASE
+          </label>
           <input
             id="busca-global"
             ref={inputRef}
@@ -43,17 +45,30 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
             autoComplete="off"
             className="min-w-0 flex-1 bg-transparent font-serif text-2xl placeholder:text-muted-foreground focus:outline-hidden"
           />
-          <button type="button" onClick={onClose} className="shrink-0 p-1" aria-label="Fechar busca">
+          <button
+            type="button"
+            onClick={onClose}
+            className="shrink-0 p-1"
+            aria-label="Fechar busca"
+          >
             <X className="size-5" aria-hidden />
           </button>
         </form>
         <div id={listId} aria-live="polite" className="mt-4">
-          {q.trim() && results.length === 0 && <p className="text-sm text-muted-foreground">Nenhum resultado para “{q}” na edição de apresentação.</p>}
+          {q.trim() && results.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              Nenhum resultado para “{q}” na edição de apresentação.
+            </p>
+          )}
           {results.length > 0 && (
             <ul className="divide-y divide-border">
               {results.map((r) => (
                 <li key={`${r.kind}-${r.slug}`}>
-                  <ResultLink result={r} onClick={onClose} className="block py-3 hover:text-terracotta-strong">
+                  <ResultLink
+                    result={r}
+                    onClick={onClose}
+                    className="block py-3 hover:text-terracotta-strong"
+                  >
                     <span className="eyebrow text-terracotta-strong">{kindLabel[r.kind]}</span>
                     <span className="mt-1 block font-serif text-lg leading-snug">{r.title}</span>
                   </ResultLink>

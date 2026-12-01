@@ -1,0 +1,40 @@
+# Dados — proposta ainda não aplicada
+
+Projeto externo ftrooxptrpdrqkrbzels, São Paulo, PostgreSQL 17.
+Inspeção 01/12/2026: esquema public sem tabelas. Nenhuma migration aplicada nesta
+entrega. Cliente configurado não significa CMS ou Auth de membros implementados.
+
+| Domínio       | Entidades planejadas e relações                                                                                                                                             |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identidade    | profiles.id → auth.users.id; roles; user_roles(user_id,role_id)                                                                                                             |
+| Editorial     | categories(parent_id); tags; articles(author_id,status,published_at,access_level,seo); article_authors; article_tags                                                        |
+| Receitas      | recipes(base_yield); ingredients; recipe_ingredients(recipe_id,quantity,unit,scaling_rule,group_name); recipe_steps(recipe_id,position)                                     |
+| Conhecimento  | dictionary_terms; term_relations; ingredient_profiles; regions; states; regional_contents; experiments                                                                      |
+| Profissionais | professional_profiles(user_id,verified_at); interviews; author_permissions                                                                                                  |
+| Membros       | favorites; collections(owner_id); collection_items; shopping_lists; shopping_items                                                                                          |
+| Ensino        | courses; modules(course_id); lessons(module_id,video_provider,video_asset_id); lesson_progress(user_id,lesson_id); quizzes; certificates(verification_code)                 |
+| Acervo        | library_items(storage_path,author,license,distribution_rights,access_level); reading_progress; bookmarks                                                                    |
+| Comércio      | products(affiliate_url,disclosure); affiliate_clicks; plans; plan_features; subscriptions; payment_events(provider_event_id UNIQUE)                                         |
+| Operação      | comments(status); newsletter_subscriptions(consent_at,confirmed_at); notifications; media_assets(license,author); homepage_slots(position,content_id); settings; audit_logs |
+
+UUIDs, timestamptz, slugs únicos, FKs com exclusão explícita, dinheiro em centavos,
+quantidades numeric, unidades normalizadas. Índices de FKs/status/publicação,
+slugs e relações usuário/conteúdo únicas. Documento editorial estruturado e validado.
+
+## Regras obrigatórias antes de habilitar dados
+
+RLS em todo schema exposto e GRANT separado. Anon lê apenas conteúdo publicado,
+público e na data. Membros editam só dados próprios permitidos. user_roles,
+subscriptions, payment_events e audit_logs sem escrita pública. Premium/roles
+nunca em user_metadata autoeditável. UPDATE exige SELECT, USING e WITH CHECK.
+Editor/professor somente em recursos autorizados; grants administrativos pelo servidor.
+Buckets públicos só para mídia revisada; acervo premium privado e URLs assinadas
+emitidas após autorização. Não salvar URLs temporárias como identificador permanente.
+
+## Migrations e próxima implementação
+
+Preservar regra do AGENTS para banco gerenciado via Lovable. O agente atingiu limite
+de créditos antes de gerar schema. Este arquivo é um desenho, não SQL executado.
+Gerar migrations pelo fluxo autorizado, versionar/revisar e aplicar no Supabase
+externo. Testar anon, usuário A, usuário B, editor e admin. Rodar advisors e conferir
+schema aplicado contra arquivos antes de declarar fundação de banco concluída.

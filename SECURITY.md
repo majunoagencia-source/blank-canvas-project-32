@@ -34,3 +34,15 @@ O navegador guarda tokens via Supabase; CSP/XSS continuam pontos de auditoria.
 Site URL, redirects autorizados, SMTP e confirmação/recuperação por e-mail precisam
 configuração e teste operacional. Login inválido foi testado contra a API real;
 não declarar fluxo completo de e-mail validado. Pagamentos continuam desativados.
+
+## Ensino e billing 0.4
+
+21 tabelas com RLS. Não há escrita de assinaturas por authenticated/anon. Funções
+de evento/throttle restritas a service_role. Conteúdo premium e storage são
+autorizados no banco com assinatura ativa dentro do período. Webhook confere corpo
+original, timestamp, HMAC e livemode=false; processamento transacional/idempotente.
+Checkout valida JWT, origem, plano e preço canônico no Stripe, com throttle.
+PDF privado com TTL curto; controle de download no leitor não é DRM. Upload exige
+licença/autoria, MIME, tamanho e cabeçalho PDF; inspeção antivírus ainda futura.
+Sem secrets de gateway: endpoint 503, sem concessão de premium. Segurança advisors
+não apontaram avisos na etapa; isso não equivale a auditoria de produção completa.

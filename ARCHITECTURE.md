@@ -39,3 +39,12 @@ e a edição de apresentação local permanece acessível. SEO individual do CMS
 KitchenMode persiste progresso e timers no navegador; prazo absoluto evita contagem
 incorreta após suspensão. kitchen.ts agrupa compras sem converter massa em volume.
 Calculadoras puras em calculators.ts, testadas com valores e limites físicos.
+
+## Etapa 0.4
+
+Catálogos públicos de cursos/acervo por SSR; aulas privadas consultadas após sessão
+e autorizadas por RLS. /gestao gerencia curso/módulo/aula, upload com licença e plano.
+Vídeo é link HTTPS autorizado; player especializado e certificados ainda pendentes.
+Biblioteca usa bucket privado, signed URL 120s e registro manual de página/marcador.
+Edge billing isolada em edge/base-billing, com imports npm fixos e secrets somente
+no runtime. Ver BILLING.md; verify_jwt=false compensa com HMAC/JWT próprios por rota.

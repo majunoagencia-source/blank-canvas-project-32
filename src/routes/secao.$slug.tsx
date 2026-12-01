@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { getSection } from "@/content/sections";
 import { articles } from "@/content/articles";
 import { recipes } from "@/content/recipes";
@@ -6,6 +6,9 @@ import { ResultLink } from "@/components/site/ResultLink";
 import { publishedArticles } from "@/lib/editorial";
 export const Route = createFileRoute("/secao/$slug")({
   loader: async ({ params }) => {
+    if (params.slug === "academia") throw redirect({ to: "/academia" });
+    if (params.slug === "biblioteca") throw redirect({ to: "/biblioteca" });
+    if (params.slug === "clube") throw redirect({ to: "/clube" });
     const s = getSection(params.slug);
     if (!s) throw notFound();
     const live =

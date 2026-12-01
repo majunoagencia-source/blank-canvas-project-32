@@ -64,3 +64,15 @@ Antes de novo deploy conferir migrations remotas; não reexecutar nem resetar ba
 Etapa 0.3: shopping_lists e tool_results criadas com RLS de proprietário, índices
 e limites de payload. Teste database/tests/member-utilities.sql passou com rollback.
 Total atual: onze tabelas. Histórico remoto contém cinco migrations.
+
+## Etapa 0.4 — Ensino, acervo e billing
+
+Migration base_learning_billing aplicada: plans, subscriptions, billing_events,
+checkout_attempts, courses, course_modules, lessons, lesson_progress, library_items
+e reading_progress. Total confirmado: 21 tabelas públicas, 21 com RLS; seis migrations.
+Buckets: base-library privado (PDF até 20 MB) e base-media público (imagens até 10 MB).
+Premium validado pela assinatura no banco, não por metadata editável.
+
+RPCs reserve_checkout e apply_subscription_event são exclusivas de service_role;
+não podem ser chamadas por membro/anon. Testes learning-billing.sql passaram com
+rollback: acesso premium, storage, isolamento, throttle e evento duplicado.

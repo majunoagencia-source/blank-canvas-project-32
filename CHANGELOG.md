@@ -48,3 +48,15 @@ Migration base_member_utilities aplicada e versionada, com RLS testada por usuá
 25 testes passaram; tipagem/lint sem erros e build compilado. Navegador confirmou
 70% em 700g/1000g, restauração de etapa após recarregar e lista de compras preenchida.
 Pagamentos, cursos e acervo continuam em desenvolvimento.
+
+## 2026-12-01 — Ensino, acervo e billing 0.4
+
+- Cursos/módulos/aulas, progresso e gestão por professor/editor.
+- Biblioteca com upload licenciado, storage privado, URL temporária e marcador manual.
+- Planos administráveis, assinaturas protegidas, Clube e portal do provedor preparados.
+- Edge base-billing v3 implantada; sem secrets retorna 503; produção bloqueada.
+- HMAC/replay/payload testados, 28 testes unitários passaram. SQL de premium, storage,
+  isolamento, throttle e idempotência passou com rollback. 21 tabelas com RLS.
+- Catálogos e telas de acesso restrito verificados no Chromium. Sem materiais ou
+  preços de produção inventados. Player/quizzes/certificados seguem pendentes.
+- Gateway aguarda confirmação/configuração do usuário; nunca pedir chave no chat.

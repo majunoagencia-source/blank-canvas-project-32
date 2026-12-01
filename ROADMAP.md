@@ -1,93 +1,61 @@
 # Continuidade da BASE
 
-Atualizado: 01/12/2026. Repositório blank-canvas-project-32, branch main.
-Lovable: 867407c1-ba8d-4f30-a050-e71310970264. Supabase: ftrooxptrpdrqkrbzels.
+Atualizado em 01/12/2026. Repositório majunoagencia-source/blank-canvas-project-32,
+main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e71310970264.
 
-## Fase 1 — Fundação
+## Implementado e verificado
 
-- [x] Auditoria de arquitetura e acesso GitHub/Lovable.
-- [x] Identidade editorial, design system verde/creme e fotografias locais geradas.
-- [x] Homepage responsiva e navegação compartilhada, foco visível e reduced motion.
-- [x] Módulos locais tipados e modelo relacional documentado.
-- [x] Cliente Supabase externo sem uso de service role ou sessão compartilhada SSR.
-- [ ] Aplicar migrations revisadas: banco público ainda sem tabelas.
-- [ ] Testar Safari de iPhone físico; não alegar validação sem execução.
+- Identidade editorial, homepage responsiva, fotos locais e páginas SSR públicas.
+- Seis artigos, receita mineira e treze termos de apresentação claramente rotulados.
+- CMS de artigos: blocos seguros, revisão, aprovação, publicação/agendamento, SEO.
+- Homepage com artigos e slots gerenciáveis pelo editor, busca/seções com dados reais.
+- Supabase Auth no navegador, perfil, favoritos e coleções; isolamento por RLS.
+- Modo Cozinha: etapas, progresso local, cronômetros simultâneos, checklist e Wake Lock.
+- Compras agregadas por unidade e listas privadas; oito calculadoras com resultados privados.
+- Academia: catálogo, cursos/módulos/aulas de texto e progresso. Gestão em /gestao.
+- Biblioteca: upload PDF autorizado, bucket privado, URL temporária e marcador manual.
+- Planos configuráveis e Clube. Endpoint de checkout/portal/webhook implantado,
+  somente teste, BLOQUEADO por ausência de secrets. Nenhum pagamento real foi feito.
+- 21 tabelas com RLS, seis migrations alinhadas ao histórico remoto; duas buckets.
+- 28 testes unitários e testes SQL de isolamento/premium/idempotência passaram.
 
-## Fase 2 — Portal editorial
+## Dependências externas atuais
 
-- [x] Artigos SSR, busca normalizada, dicionário A–Z e páginas demonstrativas.
-- [x] Receita: porções 1–24, quantidades a gosto preservadas, checklist de etapas.
-- [x] Testes de busca e escalonamento.
-- [ ] CMS/admin, editor sanitizado, revisão/agendamento e homepage ordenável.
-- [ ] Receita completa: grupos, equipamentos, conservação, avaliações, Modo Cozinha.
-- [ ] Revisão técnica/bibliográfica e textos de produção.
+- Gateway: pergunta enviada ao usuário sobre Stripe em testes; não pedir chaves no chat.
+  Ver BILLING.md. Sem secrets, endpoint responde 503 e não concede acesso.
+- Auth: configurar/validar Site URL, redirects e e-mail/SMTP antes da produção.
+- Nenhum administrador foi autoatribuído. Após cadastro real, operador autorizado
+  deve atribuir o UUID correto em user_roles. Não elevar o primeiro cadastro público.
+- Lovable sincroniza GitHub; agente sem créditos e prévia hospedada estava indisponível.
+  Verificar de novo antes de afirmar publicação; desenvolvimento local não depende disso.
 
-## Fase 3 — Usuários e profissionais
+## Fases restantes (não confundir tela existente com módulo completo)
 
-- [ ] Supabase Auth, verificação, recuperação e sessões SSR por requisição.
-- [ ] RBAC independente de assinatura, RLS testada por identidade.
-- [ ] Favoritos, coleções, listas, chefs/colunistas e fluxo editorial.
+1. Fundação: validar Safari/iPhone e completar auditoria WCAG/Web Vitals.
+2. Editorial: CMS de receitas/dicionário/categorias/tags/mídias, coautores, referências,
+   comentários moderados, galerias, rich editor sanitizado, histórico/revisões completas.
+3. Membros/profissionais: perfis públicos de chefs/professores, verificação, entrevistas,
+   administração de papéis, notificações, exclusão de conta e validação completa de e-mail.
+4. Educação/monetização: gateway fim a fim com secrets de TESTE, player especializado,
+   quizzes, certificados verificáveis, leitor PDF com página automática e CRUD completo
+   de acervo. Curadoria afiliada e métricas de cliques ainda não implementadas.
+5. Expansão: ingredientes, atlas por estado/mapa, laboratório experimental, newsletter
+   com consentimento/descadastro, ficha técnica/CMV avançado, cardápios e PDF próprio.
+6. IA/comunidade: manter IA desativada até API/gateway configurado, RAG e quotas;
+   comunidade moderada, desafios, vagas, agenda e fornecedores ainda futuros.
+7. Produção: domínio/canonical/sitemap, LGPD, backups/restauração, observabilidade,
+   segurança de uploads, testes reais de conta/editor e auditorias de performance.
 
-## Fase 4 — Monetização e educação
+## Próxima sessão: ordem exata
 
-- [ ] Cursos/módulos/aulas, progresso, certificados verificáveis.
-- [ ] Biblioteca privada, URLs assinadas, autoria/licenças e leitor.
-- [ ] Planos e pagamentos em TESTE, webhooks autenticados/idempotentes.
-- [ ] Pagamentos reais somente com configuração, testes e autorização.
-- [ ] Produtos afiliados com identificação e cliques reais.
+1. git pull --ff-only; ler AGENTS, README, DATABASE, SECURITY e BILLING.
+2. Conferir resposta do usuário sobre o gateway; configurar secrets via painel seguro.
+3. Configurar preços reais de TESTE no Stripe e planos correspondentes, sem inventar
+   valores comerciais. Testar checkout, eventos, duplicidade, renovação, falha/cancelamento.
+4. Se ainda faltarem credenciais, continuar os módulos editoriais restantes sem
+   declarar pagamentos ativos. Não ligar produção ou IA automaticamente.
+5. Rodar lint/tipos/testes/build, SQL de segurança quando houver schema novo.
+6. Commit/push e comparar latest_commit_sha do Lovable. Atualizar changelog/pendências.
 
-## Fase 5 — Expansão
-
-- [ ] Ingredientes, atlas, laboratório, ferramentas com fórmulas verificadas.
-- [ ] Newsletter com consentimento, confirmação, rate limiting e descadastro.
-- [ ] Revista digital e gestão de direitos.
-
-## Fase 6 — Inteligência e comunidade
-
-- [ ] BASE AI desativada até gateway servidor, RAG com fontes, cotas e custos.
-- [ ] Comunidade moderada, desafios, vagas, eventos, fornecedores e notificações.
-
-## Fase 7 — Validação de produção
-
-- [ ] Segurança Auth/RLS/storage, LGPD, backups, monitoramento.
-- [ ] Domínio, canonical, sitemap XML, redirects e Search Console.
-- [ ] WCAG 2.2 AA, Web Vitals e Safari/iPhone físico.
-
-## Ordem exata de retomada
-
-1. git pull --ff-only; ler AGENTS/ARCHITECTURE/DATABASE/SECURITY/CHANGELOG.
-2. O Lovable tem acesso, mas o agente ficou sem créditos; código pode continuar local.
-   Commit 34619bc foi sincronizado, mas a prévia hospedada retornou temporariamente
-   indisponível. Conferir a prévia no editor antes de declarar publicação.
-3. Gerar migrations pelo fluxo autorizado e aplicar no Supabase externo, sem Cloud novo.
-4. Testar permissões anon/usuário A/usuário B/editor/admin antes de qualquer escrita pública.
-5. Implementar Auth e CMS, depois repositórios de dados/slots de homepage.
-6. Lint/tipos/testes/build, commit/push e confirmar SHA no Lovable.
-
-Não marcar uma fase como concluída por ter apenas uma interface de anúncio.
-
-## Retomada após etapa 0.2
-
-Concluídos: migrations da fundação, RLS/isolamento, Auth no navegador, perfil,
-favoritos/coleções, CMS de artigos em blocos, fluxo editorial e homepage ordenável.
-Os itens iniciais acima são histórico: a etapa de banco deixou de ser apenas proposta.
-
-Ainda validar: e-mail/redirects, primeiro administrador por operador autorizado,
-fluxos privados completos com conta real, Safari/iPhone. Não usar contas de teste
-como membros reais nem elevar automaticamente o primeiro cadastro.
-Próximo: Modo Cozinha, compras e ferramentas; depois ensino/acervo/planos em teste.
-
-## Etapa 0.3 — Cozinha e ferramentas
-
-Modo Cozinha com uma etapa por tela, progresso local, checklist, cronômetros
-simultâneos persistidos por prazo absoluto e Wake Lock quando suportado. Não há
-voz nem imagens específicas de etapas ainda. Compras agrupam receitas e unidades
-compatíveis; listas locais e cópias privadas na conta. Oito calculadoras com fórmula
-visível e referências: hidratação, padeiro, CMV, preço pela meta, rendimento, fatores
-de correção/cocção e volume-massa por densidade informada. Resultados salvos são
-privados. Impressão usa o navegador; gerador próprio de ficha técnica PDF pendente.
-
-Migration base_member_utilities aplicada e versionada, com RLS testada por usuário.
-25 testes passaram; tipagem/lint sem erros e build compilado. Navegador confirmou
-70% em 700g/1000g, restauração de etapa após recarregar e lista de compras preenchida.
-Pagamentos, cursos e acervo continuam em desenvolvimento.
+Não reescrever commits publicados nem resetar banco. As tabelas estão vazias de
+conteúdo de produção: fixtures SQL foram revertidas. Nenhuma conta falsa foi mantida.

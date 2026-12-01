@@ -68,3 +68,13 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Handler de pagamentos bloqueado durante substituição por Mercado Pago.
 - Clube informa assinaturas futuras; documentação registra integração ainda pendente.
 - Sem mudanças destrutivas no banco ou cobrança real.
+
+
+## 0.5 — Integração Mercado Pago restrita a testes
+
+- Checkout hospedado pendente, histórico de tentativas e cancelamento confirmado.
+- Assinatura HMAC do manifesto Mercado Pago, consulta canônica e validação de vendedor/valor.
+- Snapshot privado do plano e reserva única; não repetir criação inconclusiva.
+- Reconciliação transacional: autorização sem pagamento não concede premium; estorno e cancelamento revogam.
+- Migration aditiva, RLS/service_role e testes de API/SQL. Sem credenciais ou cobranças reais.
+- Fluxo de desenvolvimento exclusivamente por commits GitHub, sem IA Lovable.

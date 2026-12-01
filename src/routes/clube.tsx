@@ -46,10 +46,47 @@ function ClubPage() {
     { status: string; current_period_end: string }[]
   >([]);
   const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [intents, setIntents] = useState<
+    { id: string; name: string; state: string; price_cents: number }[]
+  >([]);
+  const [cancelId, setCancelId] = useState("");
   useEffect(() => {
     let active = true;
     setSubscriptions([]);
+    setReady(false);
+    setIntents([]);
+    setCancelId("");
+    setMessage("");
     if (user) {
+      void (async () => {
+        const status = await getSupabase().functions.invoke("base-billing/status", { body: {} });
+        if (status.error || !z.object({ configured: z.boolean() }).parse(status.data).configured)
+          return;
+        const history = await getSupabase().functions.invoke("base-billing/history", { body: {} });
+        if (history.error) return;
+        const result = z
+          .object({
+            intents: z.array(
+              z.object({
+                id: z.uuid(),
+                name: z.string(),
+                state: z.string(),
+                price_cents: z.number(),
+              }),
+            ),
+            test_mode: z.literal(true),
+          })
+          .parse(history.data);
+        if (active) {
+          setIntents(result.intents);
+          setReady(true);
+        }
+      })().catch(() => {
+        if (active) setMessage("Não foi possível consultar o ambiente de testes.");
+      });
       void getSupabase()
         .from("subscriptions")
         .select("status,current_period_end")
@@ -70,7 +107,44 @@ function ClubPage() {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [user, revision]);
+  async function billing(path: "checkout" | "cancel", body: Record<string, string | boolean>) {
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = await getSupabase().functions.invoke("base-billing/" + path, { body });
+      if (result.error) {
+        const context = (result.error as { context?: unknown }).context;
+        if (context instanceof Response) {
+          const detail = z.object({ error: z.string() }).safeParse(await context.json());
+          if (detail.success) throw new Error(detail.data.error);
+        }
+        throw new Error("O ambiente de teste não está disponível.");
+      }
+      if (path === "checkout") {
+        const data = z.object({ url: z.url(), test_mode: z.literal(true) }).parse(result.data);
+        const target = new URL(data.url);
+        if (
+          target.protocol !== "https:" ||
+          target.hostname !== "www.mercadopago.com.br" ||
+          target.port ||
+          target.username ||
+          target.password ||
+          target.pathname !== "/subscriptions/checkout"
+        )
+          throw new Error("Endereço de pagamento inválido.");
+        window.location.assign(target.href);
+      } else {
+        z.object({ cancelled: z.literal(true), test_mode: z.literal(true) }).parse(result.data);
+        setCancelId("");
+        setRevision((value) => value + 1);
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Não foi possível concluir a operação.");
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
     <main className="editorial-wrap section-space">
       <p className="eyebrow text-terracotta-strong">Clube BASE</p>
@@ -108,8 +182,13 @@ function ClubPage() {
                 ))}
               </ul>
               {user ? (
-                <button type="button" disabled className="editorial-button">
-                  Assinaturas em breve
+                <button
+                  type="button"
+                  disabled={!ready || busy || !plan.price_cents}
+                  className="editorial-button"
+                  onClick={() => void billing("checkout", { plan_id: plan.id })}
+                >
+                  {ready ? "Abrir checkout de teste" : "Assinaturas em breve"}
                 </button>
               ) : (
                 <Link to="/conta" className="editorial-button">
@@ -127,12 +206,83 @@ function ClubPage() {
       {user && (
         <section className="mt-12 border-t border-border pt-7">
           <h2 className="text-3xl">Minha assinatura</h2>
+          {ready && (
+            <p className="mt-4 text-sm">
+              Ambiente de testes restrito à conta autorizada. Nenhum pagamento real está habilitado.
+            </p>
+          )}
+          {intents.map((intent) => (
+            <div key={intent.id} className="mt-5 border border-border p-5">
+              <p>
+                {intent.name} ·{" "}
+                {(
+                  {
+                    creating: "Criação em verificação",
+                    pending: "Aguardando autorização",
+                    authorized: "Autorizada pelo provedor",
+                    paused: "Pausada",
+                    cancelled: "Cancelada",
+                  } as Record<string, string>
+                )[intent.state] ?? intent.state}
+              </p>
+              <p className="mt-2 text-sm">
+                {(intent.price_cents / 100).toLocaleString("pt-BR", {
+                  style: "currency",
+                  currency: "BRL",
+                })}{" "}
+                · teste
+              </p>
+              {intent.state === "creating" && (
+                <p className="mt-3 text-sm">
+                  A tentativa precisa de verificação pela administração. Não repita o checkout.
+                </p>
+              )}
+              {!["creating", "cancelled"].includes(intent.state) &&
+                (cancelId === intent.id ? (
+                  <div className="mt-4" role="group" aria-label="Confirmar cancelamento">
+                    <p>
+                      Confirmar o cancelamento desta assinatura de teste? O acesso vinculado será
+                      encerrado.
+                    </p>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      className="editorial-button mt-3"
+                      onClick={() =>
+                        void billing("cancel", { intent_id: intent.id, confirm: true })
+                      }
+                    >
+                      Confirmar cancelamento
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      className="ml-4 underline"
+                      onClick={() => setCancelId("")}
+                    >
+                      Voltar
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    className="mt-4 underline"
+                    onClick={() => setCancelId(intent.id)}
+                  >
+                    Cancelar assinatura de teste
+                  </button>
+                ))}
+            </div>
+          ))}
           {subscriptions.length ? (
             <ul className="mt-5">
               {subscriptions.map((s, i) => (
                 <li key={i}>
                   {s.status} · período até{" "}
-                  {new Date(s.current_period_end).toLocaleDateString("pt-BR")}
+                  {new Date(s.current_period_end).getFullYear() > 1970
+                    ? new Date(s.current_period_end).toLocaleDateString("pt-BR")
+                    : "sem período pago"}
                 </li>
               ))}
             </ul>

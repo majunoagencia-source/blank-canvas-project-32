@@ -47,13 +47,15 @@ e autorizadas por RLS. /gestao gerencia curso/módulo/aula, upload com licença 
 Vídeo é link HTTPS autorizado; player especializado e certificados ainda pendentes.
 Biblioteca usa bucket privado, signed URL 120s e registro manual de página/marcador.
 Edge billing isolada em edge/base-billing, com imports npm fixos e secrets somente
-no runtime. Ver BILLING.md. Handler atual responde 503; HMAC/JWT Mercado Pago pendentes.
+no runtime. Handler testável separado do entrypoint Deno. Ver BILLING.md.
+Ausência de configuração bloqueia operações com 503; webhooks usam HMAC e operações de usuário verificam JWT.
 
+## Integração Mercado Pago — atualização 0.5
 
-## Mercado Pago — decisão vigente (01/12/2026)
-
-O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
-implementação histórica substituída. Checkout e portal antigos foram retirados;
-base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
-preparação, com etapas e credenciais pendentes descritas em BILLING.md.
-Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.
+Checkout pendente, validação de webhook, histórico de tentativas e cancelamento
+implementados para teste restrito. Sem credenciais: checkout/webhook continuam 503;
+/status informa configured=false. Não declarar integração fim a fim validada.
+Tabelas privadas billing_intents e billing_payments (23 tabelas públicas com RLS),
+migration 20261201132337; RPC apply_mp_event apenas service_role. Assinatura autorizada
+sem pagamento aprovado não concede premium. Ver BILLING.md para configuração e limites.
+Desenvolvimento por commits/push no GitHub; NÃO acionar send_message/IA da Lovable.

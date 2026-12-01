@@ -15,9 +15,9 @@ main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e7131097026
 - Academia: catálogo, cursos/módulos/aulas de texto e progresso. Gestão em /gestao.
 - Biblioteca: upload PDF autorizado, bucket privado, URL temporária e marcador manual.
 - Planos configuráveis e Clube. Endpoint de pagamentos bloqueado durante substituição
-  por Mercado Pago. Checkout/webhook/cancelamento ainda pendentes. Nenhum pagamento real.
-- 21 tabelas com RLS, seis migrations alinhadas ao histórico remoto; duas buckets.
-- 28 testes unitários e testes SQL de isolamento/premium/idempotência passaram.
+  por Mercado Pago. Fluxos de teste agora implementados; credenciais/E2E pendentes.
+- 23 tabelas com RLS, sete migrations alinhadas ao histórico remoto; duas buckets.
+- Testes unitários e HTTP do gateway e testes SQL de isolamento/premium/idempotência passaram.
 
 ## Dependências externas atuais
 
@@ -49,7 +49,7 @@ main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e7131097026
 ## Próxima sessão: ordem exata
 
 1. git pull --ff-only; ler AGENTS, README, DATABASE, SECURITY e BILLING.
-2. Implementar Mercado Pago conforme BILLING.md; configurar secrets via painel seguro quando necessário.
+2. Configurar secrets de TESTE Mercado Pago conforme BILLING.md via painel seguro.
 3. Configurar ambiente de TESTE Mercado Pago e planos correspondentes, sem inventar
    valores comerciais. Testar checkout, eventos, duplicidade, renovação, falha/cancelamento.
 4. Se ainda faltarem credenciais, continuar os módulos editoriais restantes sem
@@ -60,11 +60,17 @@ main. Supabase ftrooxptrpdrqkrbzels. Lovable 867407c1-ba8d-4f30-a050-e7131097026
 Não reescrever commits publicados nem resetar banco. As tabelas estão vazias de
 conteúdo de produção: fixtures SQL foram revertidas. Nenhuma conta falsa foi mantida.
 
+## Integração Mercado Pago — atualização 0.5
 
-## Mercado Pago — decisão vigente (01/12/2026)
+Checkout pendente, validação de webhook, histórico de tentativas e cancelamento
+implementados para teste restrito. Sem credenciais: checkout/webhook continuam 503;
+/status informa configured=false. Não declarar integração fim a fim validada.
+Tabelas privadas billing_intents e billing_payments (23 tabelas públicas com RLS),
+migration 20261201132337; RPC apply_mp_event apenas service_role. Assinatura autorizada
+sem pagamento aprovado não concede premium. Ver BILLING.md para configuração e limites.
+Desenvolvimento por commits/push no GitHub; NÃO acionar send_message/IA da Lovable.
 
-O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
-implementação histórica substituída. Checkout e portal antigos foram retirados;
-base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
-preparação, com etapas e credenciais pendentes descritas em BILLING.md.
-Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.
+Checkpoint 0.5: 50 testes em 8 arquivos passaram; tipos, lint, build e Deno check
+passaram. SQL Mercado Pago com rollback e advisor de segurança verificados.
+Próxima dependência do gateway: credenciais de TESTE, conta BASE autorizada e origem HTTPS.
+Sem isso, continuar o CMS de receitas/dicionário; não pedir aprovação técnica rotineira.

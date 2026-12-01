@@ -40,18 +40,19 @@ não declarar fluxo completo de e-mail validado. Pagamentos continuam desativado
 21 tabelas com RLS. Não há escrita de assinaturas por authenticated/anon. Funções
 de evento/throttle restritas a service_role. Conteúdo premium e storage são
 autorizados no banco com assinatura ativa dentro do período. Handler Mercado Pago
-atual responde 503 em todas as rotas e não processa notificações nem concede premium.
-Autenticação, reconciliação e checkout Mercado Pago ainda pendentes; ver BILLING.md.
+bloqueia operações sem configuração de teste. HMAC/JWT, vendedor de teste e snapshot
+privado protegem os fluxos implementados. Falta validação com provedor; ver BILLING.md.
 PDF privado com TTL curto; controle de download no leitor não é DRM. Upload exige
 licença/autoria, MIME, tamanho e cabeçalho PDF; inspeção antivírus ainda futura.
 Sem secrets de gateway: endpoint 503, sem concessão de premium. Segurança advisors
 não apontaram avisos na etapa; isso não equivale a auditoria de produção completa.
 
+## Integração Mercado Pago — atualização 0.5
 
-## Mercado Pago — decisão vigente (01/12/2026)
-
-O usuário escolheu Mercado Pago. As referências anteriores a Stripe descrevem a
-implementação histórica substituída. Checkout e portal antigos foram retirados;
-base-billing responde 503 e não concede acesso. Integração Mercado Pago ainda em
-preparação, com etapas e credenciais pendentes descritas em BILLING.md.
-Não pedir conta Stripe nem configurar seus preços. Preservar dados/migrations legados.
+Checkout pendente, validação de webhook, histórico de tentativas e cancelamento
+implementados para teste restrito. Sem credenciais: checkout/webhook continuam 503;
+/status informa configured=false. Não declarar integração fim a fim validada.
+Tabelas privadas billing_intents e billing_payments (23 tabelas públicas com RLS),
+migration 20261201132337; RPC apply_mp_event apenas service_role. Assinatura autorizada
+sem pagamento aprovado não concede premium. Ver BILLING.md para configuração e limites.
+Desenvolvimento por commits/push no GitHub; NÃO acionar send_message/IA da Lovable.

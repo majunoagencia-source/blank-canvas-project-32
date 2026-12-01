@@ -1,0 +1,47 @@
+import { Link } from "@tanstack/react-router";
+import { sections } from "@/content/sections";
+
+export function Footer() {
+  return (
+    <footer className="mt-24 bg-forest text-forest-foreground">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.2fr_2fr]">
+        <div>
+          <p className="font-serif text-5xl tracking-[0.18em]">BASE</p>
+          <p className="eyebrow mt-2 text-gold">Portal Gastronômico</p>
+          <p className="mt-6 max-w-sm font-serif text-lg italic">Para quem quer entender a cozinha, não apenas cozinhar.</p>
+        </div>
+        <nav aria-label="Rodapé" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div>
+            <h2 className="eyebrow text-gold">Revista</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {sections.filter((s) => s.status === "disponivel" && s.slug !== "dicionario").map((s) => (
+                <li key={s.slug}><Link to="/secao/$slug" params={{ slug: s.slug }} className="hover:text-gold">{s.name}</Link></li>
+              ))}
+              <li><Link to="/dicionario" className="hover:text-gold">Dicionário</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="eyebrow text-gold">Em breve</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {sections.filter((s) => s.status === "futuro").map((s) => (
+                <li key={s.slug}><Link to="/secao/$slug" params={{ slug: s.slug }} className="hover:text-gold">{s.name}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="eyebrow text-gold">Portal</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><Link to="/busca" search={{ q: "" }} className="hover:text-gold">Busca</Link></li>
+              <li><Link to="/conta" className="hover:text-gold">Conta (em breve)</Link></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div className="border-t border-forest-foreground/20">
+        <p className="mx-auto max-w-7xl px-5 py-6 text-xs opacity-80">
+          Edição de apresentação. Textos, receita e termos são demonstrativos e serão revisados na fase editorial. Imagens ilustrativas geradas para esta edição.
+        </p>
+      </div>
+    </footer>
+  );
+}

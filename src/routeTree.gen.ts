@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as ContaRouteImport } from './routes/conta'
+import { Route as ArtigosSlugRouteImport } from './routes/artigos.$slug'
+import { Route as DicionarioIndexRouteImport } from './routes/dicionario.index'
+import { Route as DicionarioSlugRouteImport } from './routes/dicionario.$slug'
+import { Route as ReceitasSlugRouteImport } from './routes/receitas.$slug'
+import { Route as SecaoSlugRouteImport } from './routes/secao.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtigosSlugRoute = ArtigosSlugRouteImport.update({
+  id: '/artigos/$slug',
+  path: '/artigos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicionarioIndexRoute = DicionarioIndexRouteImport.update({
+  id: '/dicionario/',
+  path: '/dicionario/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicionarioSlugRoute = DicionarioSlugRouteImport.update({
+  id: '/dicionario/$slug',
+  path: '/dicionario/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceitasSlugRoute = ReceitasSlugRouteImport.update({
+  id: '/receitas/$slug',
+  path: '/receitas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecaoSlugRoute = SecaoSlugRouteImport.update({
+  id: '/secao/$slug',
+  path: '/secao/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
+  '/conta': typeof ContaRoute
+  '/artigos/$slug': typeof ArtigosSlugRoute
+  '/dicionario/$slug': typeof DicionarioSlugRoute
+  '/receitas/$slug': typeof ReceitasSlugRoute
+  '/secao/$slug': typeof SecaoSlugRoute
+  '/dicionario/': typeof DicionarioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
+  '/conta': typeof ContaRoute
+  '/artigos/$slug': typeof ArtigosSlugRoute
+  '/dicionario/$slug': typeof DicionarioSlugRoute
+  '/receitas/$slug': typeof ReceitasSlugRoute
+  '/secao/$slug': typeof SecaoSlugRoute
+  '/dicionario': typeof DicionarioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
+  '/conta': typeof ContaRoute
+  '/artigos/$slug': typeof ArtigosSlugRoute
+  '/dicionario/$slug': typeof DicionarioSlugRoute
+  '/receitas/$slug': typeof ReceitasSlugRoute
+  '/secao/$slug': typeof SecaoSlugRoute
+  '/dicionario/': typeof DicionarioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/busca'
+    | '/conta'
+    | '/artigos/$slug'
+    | '/dicionario/$slug'
+    | '/receitas/$slug'
+    | '/secao/$slug'
+    | '/dicionario/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/busca'
+    | '/conta'
+    | '/artigos/$slug'
+    | '/dicionario/$slug'
+    | '/receitas/$slug'
+    | '/secao/$slug'
+    | '/dicionario'
+  id:
+    | '__root__'
+    | '/'
+    | '/busca'
+    | '/conta'
+    | '/artigos/$slug'
+    | '/dicionario/$slug'
+    | '/receitas/$slug'
+    | '/secao/$slug'
+    | '/dicionario/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuscaRoute: typeof BuscaRoute
+  ContaRoute: typeof ContaRoute
+  ArtigosSlugRoute: typeof ArtigosSlugRoute
+  DicionarioSlugRoute: typeof DicionarioSlugRoute
+  ReceitasSlugRoute: typeof ReceitasSlugRoute
+  SecaoSlugRoute: typeof SecaoSlugRoute
+  DicionarioIndexRoute: typeof DicionarioIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artigos/$slug': {
+      id: '/artigos/$slug'
+      path: '/artigos/$slug'
+      fullPath: '/artigos/$slug'
+      preLoaderRoute: typeof ArtigosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicionario/': {
+      id: '/dicionario/'
+      path: '/dicionario'
+      fullPath: '/dicionario/'
+      preLoaderRoute: typeof DicionarioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicionario/$slug': {
+      id: '/dicionario/$slug'
+      path: '/dicionario/$slug'
+      fullPath: '/dicionario/$slug'
+      preLoaderRoute: typeof DicionarioSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receitas/$slug': {
+      id: '/receitas/$slug'
+      path: '/receitas/$slug'
+      fullPath: '/receitas/$slug'
+      preLoaderRoute: typeof ReceitasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/secao/$slug': {
+      id: '/secao/$slug'
+      path: '/secao/$slug'
+      fullPath: '/secao/$slug'
+      preLoaderRoute: typeof SecaoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuscaRoute: BuscaRoute,
+  ContaRoute: ContaRoute,
+  ArtigosSlugRoute: ArtigosSlugRoute,
+  DicionarioSlugRoute: DicionarioSlugRoute,
+  ReceitasSlugRoute: ReceitasSlugRoute,
+  SecaoSlugRoute: SecaoSlugRoute,
+  DicionarioIndexRoute: DicionarioIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

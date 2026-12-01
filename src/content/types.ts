@@ -1,0 +1,69 @@
+/** Fase 1: conteúdo editorial demonstrativo em módulos locais tipados (sem CMS). */
+export type SectionSlug =
+  | "receitas"
+  | "historia"
+  | "tecnicas"
+  | "ciencia"
+  | "conversas-a-mesa"
+  | "colunas"
+  | "laboratorio"
+  | "dicionario"
+  | "academia"
+  | "biblioteca"
+  | "selecao"
+  | "clube";
+
+export type ImageRef = { src: string; alt: string; width: number; height: number };
+
+export type ArticleBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "quote"; text: string; cite?: string };
+
+export type Article = {
+  slug: string;
+  section: SectionSlug;
+  kicker: string;
+  title: string;
+  dek: string;
+  author: string;
+  readingMinutes: number;
+  publishedLabel: string;
+  image: ImageRef;
+  body: ArticleBlock[];
+  tags: string[];
+};
+
+export type Ingredient = {
+  id: string;
+  /** null = não escala (ex.: "sal a gosto"). */
+  quantity: number | null;
+  unit: string;
+  name: string;
+  note?: string;
+};
+
+export type Recipe = {
+  slug: string;
+  title: string;
+  dek: string;
+  image: ImageRef;
+  baseServings: number;
+  prepMinutes: number;
+  cookMinutes: number;
+  difficulty: "Fácil" | "Média" | "Avançada";
+  origin: string;
+  ingredients: Ingredient[];
+  steps: { id: string; text: string }[];
+  notes: string[];
+  tags: string[];
+};
+
+export type DictionaryTerm = {
+  slug: string;
+  term: string;
+  category: "Técnica" | "Ingrediente" | "Utensílio" | "Preparo" | "Ciência";
+  short: string;
+  definition: string[];
+  related: string[];
+};

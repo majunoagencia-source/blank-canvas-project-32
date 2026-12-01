@@ -21,3 +21,17 @@ Papéis profissionais independentes dos planos, autorização no servidor e RLS.
 Pagamentos futuros: adaptador, teste, webhook autenticado, ID único e transações.
 Vídeos futuros: provider/asset_id e reprodução autorizada. IA futura no servidor,
 conteúdo publicado como fonte, cotas e orçamento. Nenhum desses recursos está ativo.
+
+## Implementação 0.2
+
+AuthProvider verifica usuário por getUser, escuta sessões e carrega papéis; o
+contexto é separado de suas funções. Dados privados não entram em loaders SSR.
+Account/MemberSpace persistem perfil, favoritos e coleções; banco valida JWT/RLS
+a cada chamada. /admin restringe a UI por papel e o banco protege a escrita.
+
+CMS usa blocos de texto/título/citação e fotos locais autorizadas; editor rico
+completo e uploads ainda pendentes. RPC transacional salva artigo e nota de revisão
+privada. Autor envia para revisão; editor aprova/publica/agendada por published_at.
+Homepage, seções, artigo e busca usam publicações reais via cliente público no SSR,
+sem sessão persistente. Premium é excluído. Falha do serviço é indicada explicitamente,
+e a edição de apresentação local permanece acessível. SEO individual do CMS é usado.

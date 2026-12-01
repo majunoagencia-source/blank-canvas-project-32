@@ -1,7 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
-import { kindLabel, search } from "@/lib/search";
+import { kindLabel, search, normalize } from "@/lib/search";
+import { publishedArticles } from "@/lib/editorial";
+import type { Article } from "@/content/types";
 import { ResultLink } from "./ResultLink";
 
 export function SearchPanel({ onClose }: { onClose: () => void }) {
@@ -9,7 +11,36 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const listId = useId();
-  const results = useMemo(() => search(q, 8), [q]);
+  const [live, setLive] = useState<Article[]>([]);
+  const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void publishedArticles().then((result) => {
+      if (active) {
+        setLive(result.articles);
+        setUnavailable(result.unavailable);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const results = useMemo(() => {
+    const local = search(q, 8);
+    if (!q.trim()) return local;
+    const words = normalize(q).split(/\s+/);
+    const published = live
+      .filter((a) =>
+        words.every((w) =>
+          normalize(a.title + " " + a.dek + " " + a.body.map((b) => b.text).join(" ")).includes(w),
+        ),
+      )
+      .map((a) => ({ kind: "artigo" as const, slug: a.slug, title: a.title, summary: a.dek }));
+    return [
+      ...published,
+      ...local.filter((r) => !published.some((p) => p.kind === r.kind && p.slug === r.slug)),
+    ].slice(0, 8);
+  }, [q, live]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -55,6 +86,11 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
           </button>
         </form>
         <div id={listId} aria-live="polite" className="mt-4">
+          {unavailable && (
+            <p className="mb-4 text-sm">
+              Busca ao vivo indisponível; pesquisando a edição de apresentação.
+            </p>
+          )}
           {q.trim() && results.length === 0 && (
             <p className="text-sm text-muted-foreground">
               Nenhum resultado para “{q}” na edição de apresentação.

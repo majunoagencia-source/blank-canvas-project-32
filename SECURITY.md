@@ -18,3 +18,19 @@ descarte. Redigir políticas reais antes da coleta. Não instalar analytics/cook
 não essenciais sem a configuração apropriada. Não afirmar conformidade auditada.
 Reportar vulnerabilidades em canal privado ao dono do repositório; sem segredos
 ou dados pessoais em issues públicas.
+
+## Estado verificado 0.2
+
+Agora há Supabase Auth e dados de membros. Nove tabelas com RLS e grants mínimos;
+testes SQL de isolamento executados com rollback. Notas privadas separadas do artigo
+público e RPC SECURITY INVOKER. Helpers SECURITY DEFINER ficam em base_private com
+search_path e execute restritos. Papéis independentes de assinatura e perfil.
+
+Nenhum administrador inicial foi criado. getUser valida a sessão no cliente; o banco
+valida autorização em toda chamada. Dados privados não são serializados em loaders.
+HTML do editor não é interpretado; apenas blocos permitidos renderizados como texto.
+O navegador guarda tokens via Supabase; CSP/XSS continuam pontos de auditoria.
+
+Site URL, redirects autorizados, SMTP e confirmação/recuperação por e-mail precisam
+configuração e teste operacional. Login inválido foi testado contra a API real;
+não declarar fluxo completo de e-mail validado. Pagamentos continuam desativados.

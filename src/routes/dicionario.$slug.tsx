@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getTerm } from "@/content/dictionary";
+import { FavoriteButton } from "@/components/site/FavoriteButton";
 export const Route = createFileRoute("/dicionario/$slug")({
   loader: ({ params }) => {
     const t = getTerm(params.slug);
@@ -27,6 +28,9 @@ export const Route = createFileRoute("/dicionario/$slug")({
         </Link>
         <p className="eyebrow mt-6 text-terracotta-strong">{t.category}</p>
         <h1 className="mt-2 text-5xl">{t.term}</h1>
+        <div className="mt-5">
+          <FavoriteButton kind="termo" slug={t.slug} title={t.term} />
+        </div>
         <div className="mt-6 space-y-4 text-lg">
           {t.definition.map((d) => (
             <p key={d}>{d}</p>

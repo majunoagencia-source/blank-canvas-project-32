@@ -56,7 +56,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/conta" className="hover:text-gold">
-                  Conta (em breve)
+                  Minha conta
                 </Link>
               </li>
             </ul>

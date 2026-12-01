@@ -65,3 +65,14 @@ Lovable: 867407c1-ba8d-4f30-a050-e71310970264. Supabase: ftrooxptrpdrqkrbzels.
 6. Lint/tipos/testes/build, commit/push e confirmar SHA no Lovable.
 
 Não marcar uma fase como concluída por ter apenas uma interface de anúncio.
+
+## Retomada após etapa 0.2
+
+Concluídos: migrations da fundação, RLS/isolamento, Auth no navegador, perfil,
+favoritos/coleções, CMS de artigos em blocos, fluxo editorial e homepage ordenável.
+Os itens iniciais acima são histórico: a etapa de banco deixou de ser apenas proposta.
+
+Ainda validar: e-mail/redirects, primeiro administrador por operador autorizado,
+fluxos privados completos com conta real, Safari/iPhone. Não usar contas de teste
+como membros reais nem elevar automaticamente o primeiro cadastro.
+Próximo: Modo Cozinha, compras e ferramentas; depois ensino/acervo/planos em teste.

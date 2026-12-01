@@ -3,11 +3,14 @@ import { getSection } from "@/content/sections";
 import { articles } from "@/content/articles";
 import { recipes } from "@/content/recipes";
 import { ResultLink } from "@/components/site/ResultLink";
+import { publishedArticles } from "@/lib/editorial";
 export const Route = createFileRoute("/secao/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const s = getSection(params.slug);
     if (!s) throw notFound();
-    return s;
+    const live =
+      s.status === "disponivel" ? await publishedArticles() : { articles: [], unavailable: false };
+    return { ...s, live };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -31,7 +34,10 @@ export const Route = createFileRoute("/secao/$slug")({
             title: r.title,
             summary: r.dek,
           }))
-        : articles
+        : [
+            ...s.live.articles,
+            ...articles.filter((a) => !s.live.articles.some((p) => p.slug === a.slug)),
+          ]
             .filter((a) => a.section === s.slug)
             .map((a) => ({
               kind: "artigo" as const,
@@ -43,6 +49,11 @@ export const Route = createFileRoute("/secao/$slug")({
       <main className="mx-auto max-w-4xl px-5 py-12">
         <h1 className="text-5xl">{s.name}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{s.description}</p>
+        {s.live.unavailable && (
+          <p role="status" className="mt-4 text-sm">
+            O conteúdo ao vivo está indisponível; exibindo a edição de apresentação.
+          </p>
+        )}
         {s.status === "futuro" ? (
           <p className="mt-8 border-l-2 border-gold bg-muted p-4">
             Recurso futuro, previsto para a {s.phase}. Ainda não disponível.

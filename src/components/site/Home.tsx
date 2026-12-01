@@ -39,15 +39,35 @@ function Story({ article }: { article: Article }) {
   );
 }
 
-export function Home() {
-  const cover = articles[0]!;
+export function Home({
+  articles: published = [],
+  featured = [],
+  unavailable = false,
+}: {
+  articles?: Article[];
+  featured?: Article[];
+  unavailable?: boolean;
+}) {
+  const cover = featured[0] ?? articles[0]!;
+  const ordered = [
+    ...featured,
+    ...published.filter((a) => !featured.some((f) => f.slug === a.slug)),
+  ];
+  const latest = ordered.length
+    ? [...ordered, ...articles.filter((a) => !ordered.some((p) => p.slug === a.slug))].slice(0, 6)
+    : articles.slice(1, 4);
   const history = articles[1]!;
-  const technique = articles[2]!;
   const science = articles[3]!;
   const table = articles[4]!;
   const column = articles[5]!;
   return (
     <main id="conteudo">
+      {unavailable && (
+        <p role="status" className="editorial-wrap mt-5 border-l-2 border-terracotta pl-4 text-sm">
+          A revista ao vivo está temporariamente indisponível. A edição de apresentação continua
+          acessível abaixo.
+        </p>
+      )}
       <div className="editorial-wrap">
         <div className="flex flex-wrap justify-between gap-2 py-5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
           <p>Gastronomia. Cultura. Conhecimento.</p>
@@ -55,7 +75,7 @@ export function Home() {
         </div>
         <section aria-labelledby="capa-title" className="cover-grid">
           <div className="min-h-72 overflow-hidden md:min-h-[36rem]">
-            <Photo image={images.capa} eager />
+            <Photo image={cover.image} eager />
           </div>
           <div className="flex flex-col justify-center bg-cream p-7 sm:p-10 lg:p-12">
             <p className="eyebrow mb-6 text-terracotta-strong">Na capa · Cozinha brasileira</p>
@@ -63,15 +83,18 @@ export function Home() {
               id="capa-title"
               className="text-[2.8rem] leading-[0.98] text-forest sm:text-6xl lg:text-[4.6rem]"
             >
-              O sabor também
-              <br />é uma forma
-              <br />
-              de <em>memória.</em>
+              {featured.length > 0 ? (
+                cover.title
+              ) : (
+                <>
+                  O sabor também
+                  <br />é uma forma
+                  <br />
+                  de <em>memória.</em>
+                </>
+              )}
             </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
-              Uma panela de barro, dois territórios e muitos encontros. O que a moqueca nos conta
-              sobre a cozinha brasileira.
-            </p>
+            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">{cover.dek}</p>
             <Link
               to="/artigos/$slug"
               params={{ slug: cover.slug }}
@@ -79,7 +102,9 @@ export function Home() {
             >
               Ler a matéria de capa
             </Link>
-            <p className="mt-7 text-xs text-muted-foreground">Redação BASE · 9 min de leitura</p>
+            <p className="mt-7 text-xs text-muted-foreground">
+              {cover.author} · {cover.readingMinutes} min de leitura
+            </p>
           </div>
         </section>
         <div className="manifesto-strip">
@@ -100,9 +125,9 @@ export function Home() {
             </Link>
           </div>
           <div className="grid gap-10 md:grid-cols-3">
-            <Story article={history} />
-            <Story article={technique} />
-            <Story article={science} />
+            {latest.map((article) => (
+              <Story key={article.slug} article={article} />
+            ))}
           </div>
         </section>
         <section

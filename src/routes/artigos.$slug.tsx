@@ -1,17 +1,18 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getArticle } from "@/content/articles";
+import { resolveArticle } from "@/lib/editorial";
+import { FavoriteButton } from "@/components/site/FavoriteButton";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { StructuredData } from "@/components/site/StructuredData";
 export const Route = createFileRoute("/artigos/$slug")({
-  loader: ({ params }) => {
-    const a = getArticle(params.slug);
+  loader: async ({ params }) => {
+    const a = await resolveArticle(params.slug);
     if (!a) throw notFound();
     return a;
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.title} — BASE` : "Artigo — BASE" },
-      { name: "description", content: loaderData?.dek ?? "" },
+      { title: loaderData ? `${loaderData.seoTitle || loaderData.title} — BASE` : "Artigo — BASE" },
+      { name: "description", content: loaderData?.seoDescription || loaderData?.dek || "" },
       { property: "og:title", content: loaderData?.title ?? "BASE" },
       { property: "og:description", content: loaderData?.dek ?? "" },
       { property: "og:type", content: "article" },
@@ -53,6 +54,9 @@ function ArticlePage() {
         <p className="mt-4 text-sm">
           {a.author} · {a.readingMinutes} min
         </p>
+        <div className="mt-5">
+          <FavoriteButton kind="artigo" slug={a.slug} title={a.title} />
+        </div>
         <img
           src={a.image.src}
           alt={a.image.alt}

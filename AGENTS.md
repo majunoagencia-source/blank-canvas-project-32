@@ -41,3 +41,8 @@ Visual editorial verde/creme; fotos locais; recursos futuros claramente rotulado
 Não simular newsletter, entrevistas, métricas, usuários ou pagamentos reais.
 Cada entrega: lint, tipos, testes, build, commit/push; verificar latest_commit_sha
 no Lovable. Publicação e sincronização são estados distintos. Atualizar docs.
+
+O usuário autorizou continuidade local autônoma após o limite de créditos Lovable.
+Banco Supabase externo: migrations em database/migrations, aplicadas pelo MCP e
+alinhadas às versões reais. Não alterar supabase/migrations gerenciado pelo Lovable.
+Não autoatribuir primeiro administrador. Testes SQL com fixtures e rollback.

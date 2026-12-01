@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { kindLabel, search } from "@/lib/search";
+import { kindLabel, search, normalize } from "@/lib/search";
+import { publishedArticles } from "@/lib/editorial";
+import { articles } from "@/content/articles";
 import { ResultLink } from "@/components/site/ResultLink";
 export const Route = createFileRoute("/busca")({
+  loader: () => publishedArticles(),
   validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "" }),
   head: () => ({
     meta: [
@@ -18,10 +21,36 @@ export const Route = createFileRoute("/busca")({
 });
 function Busca() {
   const { q } = Route.useSearch();
-  const results = search(q);
+  const live = Route.useLoaderData();
+  const words = normalize(q).split(/\s+/).filter(Boolean);
+  const published = live.articles
+    .filter((a) =>
+      words.every((w) =>
+        normalize(a.title + " " + a.dek + " " + a.body.map((b) => b.text).join(" ")).includes(w),
+      ),
+    )
+    .map((a) => ({ kind: "artigo" as const, slug: a.slug, title: a.title, summary: a.dek }));
+  const local = q.trim()
+    ? search(q)
+    : articles.map((a) => ({
+        kind: "artigo" as const,
+        slug: a.slug,
+        title: a.title,
+        summary: a.dek,
+      }));
+  const results = [
+    ...published,
+    ...local.filter((r) => !published.some((p) => p.kind === r.kind && p.slug === r.slug)),
+  ];
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
       <h1 className="text-5xl">Busca</h1>
+      {live.unavailable && (
+        <p role="status" className="mt-4 text-sm">
+          A busca no conteúdo ao vivo está indisponível. Os resultados abaixo são da edição de
+          apresentação.
+        </p>
+      )}
       <form className="mt-8" action="/busca">
         <label htmlFor="q" className="sr-only">
           Termo

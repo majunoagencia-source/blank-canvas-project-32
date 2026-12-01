@@ -17,7 +17,6 @@ export function Header() {
           <p className="min-w-0 truncate">Edição de apresentação · conteúdo demonstrativo</p>
           <Link to="/conta" className="inline-flex shrink-0 items-center gap-1.5 hover:text-gold">
             <User className="size-3.5" aria-hidden /> Conta{" "}
-            <span className="opacity-75">(em breve)</span>
           </Link>
         </div>
       </div>

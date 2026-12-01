@@ -21,3 +21,15 @@ Integração: commit de implementação 34619bc confirmado em latest_commit_sha 
 Lovable após push na main. O projeto reportou out_of_credits; a URL de preview
 mostrou "Preview temporarily unavailable". Código sincronizado, preview hospedado
 não validado e aplicação não publicada. A revisão visual foi feita no servidor local.
+
+## 2026-12-01 — Banco, membros e CMS 0.2
+
+- Quatro migrations no Supabase externo, nove tabelas com RLS e índices.
+- Testes SQL de isolamento, anti-autopromoção, publicação e notas privadas passaram.
+- Supabase Auth, perfil, favoritos e coleções persistidos.
+- CMS de blocos seguros, rascunho/revisão/aprovação/publicação/agendamento, SEO.
+- Homepage gerenciável por slots; conteúdo público consultado por SSR e busca.
+- UI de cadastro/login e bloqueio de /admin revisados no Chromium, inclusive 390 px.
+- 19 testes unitários passaram, TypeScript/lint sem erros e build compilado.
+- Pendentes: administrador inicial, e-mail/redirects operacionais, editor rico/upload,
+  receitas no CMS, SSR autenticado caso necessário, cursos/biblioteca/pagamentos.

@@ -38,3 +38,25 @@ de créditos antes de gerar schema. Este arquivo é um desenho, não SQL executa
 Gerar migrations pelo fluxo autorizado, versionar/revisar e aplicar no Supabase
 externo. Testar anon, usuário A, usuário B, editor e admin. Rodar advisors e conferir
 schema aplicado contra arquivos antes de declarar fundação de banco concluída.
+
+## Estado real da etapa 0.2 — 01/12/2026
+
+As seções de proposta acima representam o planejamento inicial. Agora estão aplicadas
+quatro migrations no Supabase externo, versionadas em database/migrations, com
+versões alinhadas ao histórico real: fundação, notas privadas, RPC atômica e contrato
+de blocos. Não há Lovable Cloud nem alteração em supabase/migrations gerenciado.
+
+Tabelas reais: profiles, user_roles, articles, article_reviews, homepage_slots,
+favorites, collections, collection_items e audit_logs. Todas com RLS/grants mínimos.
+Notas de revisão estão separadas das linhas públicas. editorial_note legado é vazio
+por constraint. save_editorial_article usa SECURITY INVOKER e salva artigo/nota em
+uma transação. Helpers de papéis/auditoria em base_private, search_path fixo.
+
+Testes em database/tests/rls-isolation.sql executados com rollback: anon, usuário A/B,
+autoria, autopromoção bloqueada, publicação por editor e notas privadas. Sem fixtures
+residuais. Advisors de segurança não apontaram avisos na consulta desta etapa.
+
+Nenhum primeiro administrador foi autoatribuído. Após existir uma conta real, um
+operador autorizado usa o UUID correto em public.user_roles para atribuir superadmin.
+Não usar e-mail para autorização nem conceder papel ao primeiro cadastro público.
+Antes de novo deploy conferir migrations remotas; não reexecutar nem resetar banco.

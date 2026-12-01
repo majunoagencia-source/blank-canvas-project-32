@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/site/Home";
+import { publishedArticles } from "@/lib/editorial";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  loader: () => publishedArticles(),
   head: () => ({
     meta: [
       { title: "BASE — Portal Gastronômico | Conhecimento à mesa" },
@@ -20,7 +22,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
     ],
   }),
-  component: Home,
+  component: HomePage,
 });
+function HomePage() {
+  return <Home {...Route.useLoaderData()} />;
+}
 
 // IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.

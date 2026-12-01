@@ -32,6 +32,8 @@ export type Article = {
   image: ImageRef;
   body: ArticleBlock[];
   tags: string[];
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export type Ingredient = {

@@ -4,6 +4,7 @@ import { getRecipe } from "@/content/recipes";
 import { clampServings, formatQuantity, scaleQuantity } from "@/lib/scale";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { StructuredData } from "@/components/site/StructuredData";
+import { FavoriteButton } from "@/components/site/FavoriteButton";
 export const Route = createFileRoute("/receitas/$slug")({
   loader: ({ params }) => {
     const r = getRecipe(params.slug);
@@ -58,6 +59,9 @@ function RecipePage() {
       <p className="eyebrow text-terracotta-strong">Receita demonstrativa · {r.origin}</p>
       <h1 className="mt-4 text-4xl md:text-6xl">{r.title}</h1>
       <p className="mt-4 text-lg text-muted-foreground">{r.dek}</p>
+      <div className="mt-5">
+        <FavoriteButton kind="receita" slug={r.slug} title={r.title} />
+      </div>
       <img
         src={r.image.src}
         alt={r.image.alt}

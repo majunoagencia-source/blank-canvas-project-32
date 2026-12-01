@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { AuthProvider } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -134,14 +135,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#conteudo-principal" className="skip-link">
-        Pular para o conteúdo
-      </a>
-      <Header />
-      <div id="conteudo-principal" tabIndex={-1}>
-        <Outlet />
-      </div>
-      <Footer />
+      <AuthProvider>
+        <a href="#conteudo-principal" className="skip-link">
+          Pular para o conteúdo
+        </a>
+        <Header />
+        <div id="conteudo-principal" tabIndex={-1}>
+          <Outlet />
+        </div>
+        <Footer />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

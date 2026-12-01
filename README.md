@@ -40,3 +40,16 @@ Domínio, canonicals, sitemap e Search Console pendentes antes do lançamento.
 Commits na main são consumidos pelo Lovable; verificar latest_commit_sha antes de
 afirmar sincronização. Push não significa publicação pública. O agente Lovable
 atingiu seu limite de créditos, e a conclusão foi feita localmente pelo Codex.
+
+## Etapa 0.2 — conta e CMS reais
+
+O estado inicial descrito acima foi ampliado: há quatro migrations aplicadas ao
+Supabase externo. /conta oferece login/cadastro/recuperação, perfil, favoritos e
+coleções. /admin exige papel editorial atribuído por operador. Não há admin automático.
+O CMS salva blocos seguros, revisão, data de publicação, SEO e ordem da capa.
+Homepage/seções/busca/artigos leem conteúdo publicado do banco via SSR; fallback
+de demonstração é explícito. Cursos, pagamentos e uploads permanecem pendentes.
+
+Antes do lançamento: configurar/validar Site URL, redirects, SMTP e envio real de
+confirmação/recuperação. Nenhuma credencial administrativa foi colocada no código.
+Ver DATABASE.md para tabelas, migrations, RLS e atribuição segura de primeiro operador.

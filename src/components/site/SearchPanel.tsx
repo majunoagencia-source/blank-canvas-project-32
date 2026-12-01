@@ -26,7 +26,8 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
     };
   }, []);
   const results = useMemo(() => {
-    const local = search(q, 8);
+    const candidates = search(q);
+    const local = live.length ? candidates.filter((r) => r.kind !== "artigo") : candidates;
     if (!q.trim()) return local;
     const words = normalize(q).split(/\s+/);
     const published = live

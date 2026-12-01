@@ -16,7 +16,7 @@ enviados ao cliente público para apenas escondê-los com CSS. Auth SSR deve usa
 cliente por requisição/cookies; o singleton de navegador rejeita execução SSR.
 
 CMS futuro: documento estruturado sanitizado; draft → review → approved → published.
-Homepage futura com slots ordenáveis no banco; hoje ordem definida em Home.tsx.
+Homepage usa slots do banco para capa/ordem editorial; demais blocos ainda têm layout fixo.
 Papéis profissionais independentes dos planos, autorização no servidor e RLS.
 Pagamentos futuros: adaptador, teste, webhook autenticado, ID único e transações.
 Vídeos futuros: provider/asset_id e reprodução autorizada. IA futura no servidor,
@@ -59,3 +59,18 @@ Tabelas privadas billing_intents e billing_payments (23 tabelas públicas com RL
 migration 20261201132337; RPC apply_mp_event apenas service_role. Assinatura autorizada
 sem pagamento aprovado não concede premium. Ver BILLING.md para configuração e limites.
 Desenvolvimento por commits/push no GitHub; NÃO acionar send_message/IA da Lovable.
+
+
+## Correções editoriais 0.6 — 01/12/2026
+
+Migration 20261201192839: policy de leitura premium para assinatura vigente;
+prévia article_preview retorna apenas metadados publicados e dentro da data.
+Helper SECURITY DEFINER isolado em base_private, search_path vazio, execute explícito;
+wrapper público SECURITY INVOKER. Anon não ganhou execute nos demais helpers privados.
+Texto premium não entra no loader/HTML público. Reader usa sessão e RLS, descarta
+respostas antigas após logout/troca de conta. Sem cookie SSR para dados premium.
+Homepage/sections/busca não misturam artigos de apresentação com artigos reais.
+Capa sem destaque usa a publicação mais recente; autora/autor do CMS é preservado.
+Demonstrações mantidas como apresentação quando ainda não há publicações reais.
+SQL testou preview sem corpo/notas, draft/agendamento, gratuito negado, premium ativo
+autorizado e expirado negado, com rollback. Advisor de segurança sem avisos.

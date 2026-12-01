@@ -108,10 +108,52 @@ export async function publishedArticles() {
     return { articles: [] as Article[], featured: [] as Article[], unavailable: true };
   }
 }
-export async function resolveArticle(slug: string) {
-  // Existing demonstration articles stay available even when the external service fails.
+export const articlePreviewSchema = z.object(articleInputSchema.shape).pick({
+  slug: true,
+  title: true,
+  dek: true,
+  section: true,
+  kicker: true,
+  author_name: true,
+  cover_key: true,
+  reading_minutes: true,
+  seo_title: true,
+  seo_description: true,
+  tags: true,
+  access_level: true,
+});
+export function previewArticle(value: unknown): Article {
+  const row = articlePreviewSchema.parse(value);
+  return {
+    slug: row.slug,
+    title: row.title,
+    dek: row.dek,
+    section: row.section,
+    kicker: row.kicker,
+    author: row.author_name,
+    image: images[row.cover_key],
+    readingMinutes: row.reading_minutes,
+    seoTitle: row.seo_title,
+    seoDescription: row.seo_description,
+    tags: row.tags,
+    body: [],
+    publishedLabel:
+      row.access_level === "premium" ? "Exclusivo Clube BASE" : "Publicação editorial",
+  };
+}
+export async function resolveArticle(
+  slug: string,
+): Promise<{ article: Article; restricted: boolean } | undefined> {
+  const demo = getArticle(slug);
   try {
-    const { data, error } = await publicEditorialClient()
+    const client = publicEditorialClient();
+    const preview = await client.rpc("article_preview", { p_slug: slug });
+    if (preview.error) throw preview.error;
+    if (!preview.data) return demo ? { article: demo, restricted: false } : undefined;
+    const metadata = articlePreviewSchema.parse(preview.data);
+    if (metadata.access_level === "premium")
+      return { article: previewArticle(metadata), restricted: true };
+    const result = await client
       .from("articles")
       .select("*")
       .eq("slug", slug)
@@ -119,12 +161,12 @@ export async function resolveArticle(slug: string) {
       .eq("access_level", "public")
       .lte("published_at", new Date().toISOString())
       .maybeSingle();
-    if (error) throw error;
-    if (data) return asArticle(articleRowSchema.parse(data));
+    if (result.error) throw result.error;
+    return result.data
+      ? { article: asArticle(articleRowSchema.parse(result.data)), restricted: false }
+      : undefined;
   } catch {
-    const demo = getArticle(slug);
-    if (demo) return demo;
+    if (demo) return { article: demo, restricted: false };
     throw new Error("O conteúdo editorial está temporariamente indisponível.");
   }
-  return getArticle(slug);
 }

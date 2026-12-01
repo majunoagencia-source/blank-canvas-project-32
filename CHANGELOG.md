@@ -78,3 +78,12 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Reconciliação transacional: autorização sem pagamento não concede premium; estorno e cancelamento revogam.
 - Migration aditiva, RLS/service_role e testes de API/SQL. Sem credenciais ou cobranças reais.
 - Fluxo de desenvolvimento exclusivamente por commits GitHub, sem IA Lovable.
+
+
+## 0.6 — Corrigir funcionamento editorial e leitura premium
+
+- Prévia pública sem conteúdo premium e reader autenticado autorizado pelo banco.
+- Remoção de resposta privada após logout/troca de conta e proteção contra resposta atrasada.
+- Homepage usa artigos reais por categoria; capa automática sem destaque manual.
+- Autoria real do CMS nos cards; sem completar seções/busca com matérias demonstrativas.
+- SQL de acesso transacional e testes de SSR/reader/homepage. Documentação antiga corrigida.

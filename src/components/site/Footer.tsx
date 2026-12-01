@@ -75,8 +75,8 @@ export function Footer() {
       </div>
       <div className="border-t border-forest-foreground/20">
         <p className="mx-auto max-w-7xl px-5 py-6 text-xs opacity-80">
-          Edição de apresentação. Textos, receita e termos são demonstrativos e serão revisados na
-          fase editorial. Imagens ilustrativas geradas para esta edição.
+          Conteúdos de apresentação são identificados nas páginas. Receita e dicionário ainda usam
+          um catálogo demonstrativo. Imagens ilustrativas geradas para o portal.
         </p>
       </div>
     </footer>

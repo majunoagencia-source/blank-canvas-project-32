@@ -30,7 +30,7 @@ function Busca() {
       ),
     )
     .map((a) => ({ kind: "artigo" as const, slug: a.slug, title: a.title, summary: a.dek }));
-  const local = q.trim()
+  const candidates = q.trim()
     ? search(q)
     : articles.map((a) => ({
         kind: "artigo" as const,
@@ -38,6 +38,7 @@ function Busca() {
         title: a.title,
         summary: a.dek,
       }));
+  const local = live.articles.length ? candidates.filter((r) => r.kind !== "artigo") : candidates;
   const results = [
     ...published,
     ...local.filter((r) => !published.some((p) => p.kind === r.kind && p.slug === r.slug)),

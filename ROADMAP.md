@@ -74,3 +74,28 @@ Checkpoint 0.5: 50 testes em 8 arquivos passaram; tipos, lint, build e Deno chec
 passaram. SQL Mercado Pago com rollback e advisor de segurança verificados.
 Próxima dependência do gateway: credenciais de TESTE, conta BASE autorizada e origem HTTPS.
 Sem isso, continuar o CMS de receitas/dicionário; não pedir aprovação técnica rotineira.
+
+
+## Correções editoriais 0.6 — 01/12/2026
+
+Migration 20261201192839: policy de leitura premium para assinatura vigente;
+prévia article_preview retorna apenas metadados publicados e dentro da data.
+Helper SECURITY DEFINER isolado em base_private, search_path vazio, execute explícito;
+wrapper público SECURITY INVOKER. Anon não ganhou execute nos demais helpers privados.
+Texto premium não entra no loader/HTML público. Reader usa sessão e RLS, descarta
+respostas antigas após logout/troca de conta. Sem cookie SSR para dados premium.
+Homepage/sections/busca não misturam artigos de apresentação com artigos reais.
+Capa sem destaque usa a publicação mais recente; autora/autor do CMS é preservado.
+Demonstrações mantidas como apresentação quando ainda não há publicações reais.
+SQL testou preview sem corpo/notas, draft/agendamento, gratuito negado, premium ativo
+autorizado e expirado negado, com rollback. Advisor de segurança sem avisos.
+
+Próximas correções funcionais: CMS de receitas e dicionário; upload editorial de imagens
+com licença; busca paginada além das 100 publicações; administração de papéis e primeira
+conta real autorizada. Não tratar autenticação/e-mail nem pagamentos como E2E validados.
+O outro chat gravou em majunoagencia-source/base (f708ccd); preservar esse histórico
+como fonte de comparação, sem substituir este repositório ou importar código cegamente.
+
+Checkpoint 0.6: 61 testes em 11 arquivos passaram; tsc, lint e build passaram.
+RPC pública verificada via HTTP (slug inexistente retorna null). Sem teste Safari/iPhone
+ou jornada real de assinatura: essas pendências continuam abertas.

@@ -1,8 +1,8 @@
-# Dados — proposta ainda não aplicada
+# Dados — estrutura atual e planejamento
 
 Projeto externo ftrooxptrpdrqkrbzels, São Paulo, PostgreSQL 17.
-Inspeção 01/12/2026: esquema public sem tabelas. Nenhuma migration aplicada nesta
-entrega. Cliente configurado não significa CMS ou Auth de membros implementados.
+Estado atual: 23 tabelas públicas com RLS e oito migrations aplicadas.
+Os domínios da tabela abaixo incluem entidades futuras; não são todos implementados.
 
 | Domínio       | Entidades planejadas e relações                                                                                                                                             |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -86,3 +86,18 @@ Tabelas privadas billing_intents e billing_payments (23 tabelas públicas com RL
 migration 20261201132337; RPC apply_mp_event apenas service_role. Assinatura autorizada
 sem pagamento aprovado não concede premium. Ver BILLING.md para configuração e limites.
 Desenvolvimento por commits/push no GitHub; NÃO acionar send_message/IA da Lovable.
+
+
+## Correções editoriais 0.6 — 01/12/2026
+
+Migration 20261201192839: policy de leitura premium para assinatura vigente;
+prévia article_preview retorna apenas metadados publicados e dentro da data.
+Helper SECURITY DEFINER isolado em base_private, search_path vazio, execute explícito;
+wrapper público SECURITY INVOKER. Anon não ganhou execute nos demais helpers privados.
+Texto premium não entra no loader/HTML público. Reader usa sessão e RLS, descarta
+respostas antigas após logout/troca de conta. Sem cookie SSR para dados premium.
+Homepage/sections/busca não misturam artigos de apresentação com artigos reais.
+Capa sem destaque usa a publicação mais recente; autora/autor do CMS é preservado.
+Demonstrações mantidas como apresentação quando ainda não há publicações reais.
+SQL testou preview sem corpo/notas, draft/agendamento, gratuito negado, premium ativo
+autorizado e expirado negado, com rollback. Advisor de segurança sem avisos.

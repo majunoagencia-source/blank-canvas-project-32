@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, FlaskConical, GraduationCap, Library, Utensils } from "lucide-react";
-import { articles } from "@/content/articles";
+import { homeFeed } from "@/lib/home-feed";
 import { images } from "@/content/images";
 import { terms } from "@/content/dictionary";
 import type { Article, ImageRef } from "@/content/types";
@@ -32,7 +32,7 @@ function Story({ article }: { article: Article }) {
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">{article.dek}</p>
         <p className="mt-4 text-xs text-muted-foreground">
-          {article.readingMinutes} min de leitura · Redação BASE
+          {article.readingMinutes} min de leitura · {article.author}
         </p>
       </Link>
     </article>
@@ -48,18 +48,7 @@ export function Home({
   featured?: Article[];
   unavailable?: boolean;
 }) {
-  const cover = featured[0] ?? articles[0]!;
-  const ordered = [
-    ...featured,
-    ...published.filter((a) => !featured.some((f) => f.slug === a.slug)),
-  ];
-  const latest = ordered.length
-    ? [...ordered, ...articles.filter((a) => !ordered.some((p) => p.slug === a.slug))].slice(0, 6)
-    : articles.slice(1, 4);
-  const history = articles[1]!;
-  const science = articles[3]!;
-  const table = articles[4]!;
-  const column = articles[5]!;
+  const { demo, cover, latest, history, science, table, column } = homeFeed(published, featured);
   return (
     <main id="conteudo">
       {unavailable && (
@@ -71,19 +60,19 @@ export function Home({
       <div className="editorial-wrap">
         <div className="flex flex-wrap justify-between gap-2 py-5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
           <p>Gastronomia. Cultura. Conhecimento.</p>
-          <p>Brasil · Edição de apresentação</p>
+          <p>{demo ? "Brasil · Edição de apresentação" : "Brasil · Revista BASE"}</p>
         </div>
         <section aria-labelledby="capa-title" className="cover-grid">
           <div className="min-h-72 overflow-hidden md:min-h-[36rem]">
             <Photo image={cover.image} eager />
           </div>
           <div className="flex flex-col justify-center bg-cream p-7 sm:p-10 lg:p-12">
-            <p className="eyebrow mb-6 text-terracotta-strong">Na capa · Cozinha brasileira</p>
+            <p className="eyebrow mb-6 text-terracotta-strong">Na capa · {cover.kicker}</p>
             <h1
               id="capa-title"
               className="text-[2.8rem] leading-[0.98] text-forest sm:text-6xl lg:text-[4.6rem]"
             >
-              {featured.length > 0 ? (
+              {!demo ? (
                 cover.title
               ) : (
                 <>
@@ -114,22 +103,24 @@ export function Home({
           </p>
           <BookOpen className="hidden shrink-0 text-gold lg:block" size={24} aria-hidden />
         </div>
-        <section className="section-space" aria-labelledby="ultimas">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow text-terracotta-strong">O que estamos lendo</p>
-              <h2 id="ultimas">À mesa, as últimas histórias</h2>
+        {latest.length > 0 && (
+          <section className="section-space" aria-labelledby="ultimas">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow text-terracotta-strong">O que estamos lendo</p>
+                <h2 id="ultimas">À mesa, as últimas histórias</h2>
+              </div>
+              <Link to="/busca" search={{ q: "" }} className="text-link">
+                Explorar a revista
+              </Link>
             </div>
-            <Link to="/busca" search={{ q: "" }} className="text-link">
-              Explorar a revista
-            </Link>
-          </div>
-          <div className="grid gap-10 md:grid-cols-3">
-            {latest.map((article) => (
-              <Story key={article.slug} article={article} />
-            ))}
-          </div>
-        </section>
+            <div className="grid gap-10 md:grid-cols-3">
+              {latest.map((article) => (
+                <Story key={article.slug} article={article} />
+              ))}
+            </div>
+          </section>
+        )}
         <section
           id="receitas"
           className="section-space border-t border-border"
@@ -182,105 +173,75 @@ export function Home({
           </div>
         </section>
       </div>
-      <section
-        className="my-8 bg-forest py-16 text-forest-foreground md:py-24"
-        aria-labelledby="lab-title"
-      >
-        <div className="editorial-wrap grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-20">
-          <div>
-            <FlaskConical size={32} strokeWidth={1} className="mb-6 text-gold" aria-hidden />
-            <p className="eyebrow text-gold">Laboratório BASE · Em desenvolvimento</p>
-            <h2 id="lab-title" className="mt-5 text-4xl leading-[1.05] md:text-6xl">
-              Toda boa pergunta
-              <br />
-              merece ir <em>ao fogo.</em>
-            </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-forest-foreground/80">
-              Por que o pão de queijo cresce sem fermento? A ciência transforma gestos cotidianos em
-              conhecimento.
-            </p>
-            <Link
-              to="/artigos/$slug"
-              params={{ slug: science.slug }}
-              className="mt-8 inline-block border-b border-gold pb-2 text-sm"
-            >
-              Ler sobre a ciência do polvilho
-            </Link>
-          </div>
-          <div>
-            <div className="aspect-[1.4]">
-              <Photo image={images.ingredientes} />
-            </div>
-            <p className="mt-4 text-xs text-forest-foreground/70">
-              Ingredientes brasileiros, novas perguntas. Imagem ilustrativa.
-            </p>
-          </div>
-        </div>
-      </section>
-      <div className="editorial-wrap">
-        <section className="section-space" aria-labelledby="territorios-title">
-          <div className="section-heading">
+      {science && (
+        <section
+          className="my-8 bg-forest py-16 text-forest-foreground md:py-24"
+          aria-labelledby="science-title"
+        >
+          <div className="editorial-wrap grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-20">
             <div>
-              <p className="eyebrow text-terracotta-strong">História, técnica & território</p>
-              <h2 id="territorios-title">O Brasil que vive na cozinha.</h2>
-            </div>
-          </div>
-          <div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
-            <Story article={column} />
-            <div className="flex flex-col justify-between gap-8 border-l border-border pl-7 md:pl-10">
-              <div>
-                <p className="eyebrow text-terracotta-strong">História da gastronomia</p>
-                <h3 className="mt-3 text-3xl text-forest">O tempo é um ingrediente.</h3>
-                <p className="mt-4 leading-relaxed text-muted-foreground">
-                  A posição da panela, a intensidade da brasa, a paciência de deixar apurar. Um
-                  outro modo de medir o tempo.
-                </p>
-                <Link
-                  to="/artigos/$slug"
-                  params={{ slug: history.slug }}
-                  className="text-link mt-5 inline-block"
-                >
-                  Ler sobre o fogão a lenha
-                </Link>
-              </div>
-              <blockquote className="border-y border-border py-8 font-serif text-3xl italic leading-tight text-forest">
-                “Entender uma cozinha é perceber por que ela escolheu um caminho.”
-                <cite className="mt-4 block font-sans text-xs not-italic tracking-widest text-muted-foreground">
-                  REDAÇÃO BASE
-                </cite>
-              </blockquote>
-              <Link to="/secao/$slug" params={{ slug: "colunas" }} className="text-link">
-                Conhecer as colunas da redação
-              </Link>
-            </div>
-          </div>
-        </section>
-        <section className="section-space border-t border-border" aria-labelledby="mesa-title">
-          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-            <div>
-              <p className="eyebrow text-terracotta-strong">Conversas à Mesa</p>
-              <h2 id="mesa-title" className="mt-4 text-4xl leading-tight text-forest md:text-5xl">
-                A cozinha começa
-                <br />
-                com <em>quem a faz.</em>
-              </h2>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                Uma série dedicada às pessoas, aos caminhos e às escolhas por trás de cada prato.
-                Conheça a proposta das futuras entrevistas da BASE.
+              <FlaskConical size={32} strokeWidth={1} className="mb-6 text-gold" aria-hidden />
+              <p className="eyebrow text-gold">
+                Ciência dos alimentos{demo ? " · Apresentação" : ""}
               </p>
+              <h2 id="science-title" className="mt-5 text-4xl leading-tight md:text-5xl">
+                {science.title}
+              </h2>
+              <p className="mt-6 leading-relaxed text-forest-foreground/80">{science.dek}</p>
               <Link
                 to="/artigos/$slug"
-                params={{ slug: table.slug }}
-                className="text-link mt-6 inline-block"
+                params={{ slug: science.slug }}
+                className="mt-8 inline-block border-b border-gold pb-2 text-sm"
               >
-                Conhecer a série
+                Ler a matéria
               </Link>
             </div>
-            <div className="aspect-[1.45]">
-              <Photo image={images.mesa} />
+            <div className="aspect-[1.4]">
+              <Photo image={science.image} />
             </div>
           </div>
         </section>
+      )}
+      <div className="editorial-wrap">
+        {(history || column) && (
+          <section className="section-space" aria-labelledby="territorios-title">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow text-terracotta-strong">História & cultura</p>
+                <h2 id="territorios-title">O Brasil que vive na cozinha.</h2>
+              </div>
+            </div>
+            <div className="grid gap-12 md:grid-cols-2">
+              {history && <Story article={history} />}
+              {column && <Story article={column} />}
+            </div>
+          </section>
+        )}
+        {table && (
+          <section className="section-space border-t border-border" aria-labelledby="mesa-title">
+            <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
+              <div>
+                <p className="eyebrow text-terracotta-strong">
+                  Conversas à Mesa{demo ? " · Proposta da série" : ""}
+                </p>
+                <h2 id="mesa-title" className="mt-4 text-4xl leading-tight text-forest md:text-5xl">
+                  {table.title}
+                </h2>
+                <p className="mt-5 leading-relaxed text-muted-foreground">{table.dek}</p>
+                <Link
+                  to="/artigos/$slug"
+                  params={{ slug: table.slug }}
+                  className="text-link mt-6 inline-block"
+                >
+                  {demo ? "Conhecer a proposta" : "Ler a matéria"}
+                </Link>
+              </div>
+              <div className="aspect-[1.45]">
+                <Photo image={table.image} />
+              </div>
+            </div>
+          </section>
+        )}
         <section className="section-space border-t border-border" aria-labelledby="dict-title">
           <div className="section-heading">
             <div>

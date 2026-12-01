@@ -37,10 +37,7 @@ export const Route = createFileRoute("/secao/$slug")({
             title: r.title,
             summary: r.dek,
           }))
-        : [
-            ...s.live.articles,
-            ...articles.filter((a) => !s.live.articles.some((p) => p.slug === a.slug)),
-          ]
+        : (s.live.articles.length ? s.live.articles : articles)
             .filter((a) => a.section === s.slug)
             .map((a) => ({
               kind: "artigo" as const,
@@ -63,6 +60,9 @@ export const Route = createFileRoute("/secao/$slug")({
           </p>
         ) : (
           <ul className="mt-8 divide-y divide-border">
+            {items.length === 0 && (
+              <li className="py-6 text-muted-foreground">Nenhuma publicação nesta seção ainda.</li>
+            )}
             {items.map((r) => (
               <li key={r.slug}>
                 <ResultLink result={r} className="block py-4">

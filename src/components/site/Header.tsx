@@ -14,7 +14,7 @@ export function Header() {
     <header>
       <div className="bg-forest text-forest-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs">
-          <p className="min-w-0 truncate">Edição de apresentação · conteúdo demonstrativo</p>
+          <p className="min-w-0 truncate">Portal em desenvolvimento · BASE</p>
           <Link to="/conta" className="inline-flex shrink-0 items-center gap-1.5 hover:text-gold">
             <User className="size-3.5" aria-hidden /> Conta{" "}
           </Link>

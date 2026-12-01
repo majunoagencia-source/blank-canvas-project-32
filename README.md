@@ -33,7 +33,7 @@ real pode ser publicado pelo CMS e renderizado no servidor.
 - /biblioteca: acervo autorizado, storage privado e URLs temporárias.
 - /clube: planos/assinatura em teste. /gestao: cursos, aulas, PDFs e planos por papel.
 
-21 tabelas com RLS e seis migrations em database/migrations. Testes SQL transacionais
+23 tabelas com RLS e oito migrations em database/migrations. Testes SQL transacionais
 em database/tests usam fixtures com rollback. Não existem usuários/admins falsos.
 Papéis editoriais são independentes de assinatura; primeiro admin exige atribuição
 por operador autorizado após cadastro real. Nenhuma service role está no frontend.
@@ -63,3 +63,11 @@ Tabelas privadas billing_intents e billing_payments (23 tabelas públicas com RL
 migration 20261201132337; RPC apply_mp_event apenas service_role. Assinatura autorizada
 sem pagamento aprovado não concede premium. Ver BILLING.md para configuração e limites.
 Desenvolvimento por commits/push no GitHub; NÃO acionar send_message/IA da Lovable.
+
+
+## Correções editoriais 0.6
+
+Artigos premium agora têm prévia pública sem texto e leitura autenticada autorizada
+por RLS. Homepage usa publicações/destaques reais, sem completar as seções editoriais
+com demonstrações quando já há artigos. Autoria exibida é a cadastrada.
+Receita e dicionário continuam demonstrativos e identificados; CMS desses módulos pendente.

@@ -10,8 +10,8 @@ export function Logo({ size = "lg", className }: { size?: "lg" | "sm"; className
     >
       <span
         className={cn(
-          "font-serif font-medium leading-none tracking-[0.18em]",
-          size === "lg" ? "text-6xl sm:text-7xl md:text-8xl" : "text-3xl",
+          "font-serif font-semibold leading-none tracking-[0.09em]",
+          size === "lg" ? "text-7xl sm:text-8xl md:text-[7rem]" : "text-3xl",
         )}
       >
         BASE

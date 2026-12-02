@@ -71,3 +71,14 @@ Capa sem destaque usa a publicação mais recente; autora/autor do CMS é preser
 Demonstrações mantidas como apresentação quando ainda não há publicações reais.
 SQL testou preview sem corpo/notas, draft/agendamento, gratuito negado, premium ativo
 autorizado e expirado negado, com rollback. Advisor de segurança sem avisos.
+
+
+## Homepage editorial 0.7 — referência visual do usuário
+
+Direção de arte baseada no vídeo Gravar_2026_12_01_22_14_30_775.mp4: fundo creme,
+marca maior, capa fotográfica/verde-escuro e tipografia editorial. Imagem nova local
+de alta resolução. Carrossel manual sem autoplay, filtros de matérias, pesquisa
+e expansão de verbetes, âncoras reais e recursos com status explícito.
+Dados reais/destaques do CMS preservados; sem preencher artigos reais com demonstrações.
+Redução de movimento respeitada; fotos aparecem sem depender de scripts.
+Procedência das imagens em ASSETS.md. Nenhuma alteração no banco ou pagamentos.

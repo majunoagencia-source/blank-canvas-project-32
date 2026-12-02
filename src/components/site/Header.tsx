@@ -14,7 +14,7 @@ export function Header() {
     <header>
       <div className="bg-forest text-forest-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs">
-          <p className="min-w-0 truncate">Portal em desenvolvimento · BASE</p>
+          <p className="min-w-0 truncate">Gastronomia · Ciência · Cultura</p>
           <Link to="/conta" className="inline-flex shrink-0 items-center gap-1.5 hover:text-gold">
             <User className="size-3.5" aria-hidden /> Conta{" "}
           </Link>
@@ -22,10 +22,10 @@ export function Header() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5">
-        <div className="grid grid-cols-[auto_1fr_auto] items-center py-6 md:py-10">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center py-4 md:py-4">
           <button
             type="button"
-            className="p-2 md:invisible"
+            className="p-2"
             aria-expanded={menuOpen}
             aria-controls="menu-mobile"
             onClick={() => setMenuOpen((v) => !v)}
@@ -39,9 +39,6 @@ export function Header() {
           </button>
           <div className="text-center">
             <Logo />
-            <p className="mt-4 hidden font-serif text-lg italic text-muted-foreground sm:block">
-              Para quem quer entender a cozinha, não apenas cozinhar.
-            </p>
           </div>
           <button
             type="button"
@@ -55,10 +52,7 @@ export function Header() {
           </button>
         </div>
 
-        <nav
-          aria-label="Seções principais"
-          className="hidden border-y border-foreground/80 md:block"
-        >
+        <nav aria-label="Seções principais" className="hidden border-y border-border md:block">
           <ul className="flex flex-wrap justify-center gap-x-8 py-3 text-sm tracking-wide">
             {mainNav.map((n) => (
               <li key={n.slug}>
@@ -86,7 +80,7 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <nav id="menu-mobile" aria-label="Menu" className="border-y border-border md:hidden">
+        <nav id="menu-mobile" aria-label="Menu" className="border-y border-border">
           <ul className="divide-y divide-border px-5">
             {mainNav.map((n) => (
               <li key={n.slug}>

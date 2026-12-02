@@ -99,3 +99,23 @@ como fonte de comparação, sem substituir este repositório ou importar código
 Checkpoint 0.6: 61 testes em 11 arquivos passaram; tsc, lint e build passaram.
 RPC pública verificada via HTTP (slug inexistente retorna null). Sem teste Safari/iPhone
 ou jornada real de assinatura: essas pendências continuam abertas.
+
+
+## Homepage editorial 0.7 — referência visual do usuário
+
+Direção de arte baseada no vídeo Gravar_2026_12_01_22_14_30_775.mp4: fundo creme,
+marca maior, capa fotográfica/verde-escuro e tipografia editorial. Imagem nova local
+de alta resolução. Carrossel manual sem autoplay, filtros de matérias, pesquisa
+e expansão de verbetes, âncoras reais e recursos com status explícito.
+Dados reais/destaques do CMS preservados; sem preencher artigos reais com demonstrações.
+Redução de movimento respeitada; fotos aparecem sem depender de scripts.
+Procedência das imagens em ASSETS.md. Nenhuma alteração no banco ou pagamentos.
+
+QA visual: navegador desktop e larguras 390/320 px; carrossel, filtro Ciência,
+pesquisa Brunoise e expansão do verbete testados. Sem imagem quebrada, erro de console
+ou overflow horizontal observado. Isso não equivale a teste no Safari físico do iPhone.
+Ainda faltam conteúdo real e CMS de receitas/dicionário; catálogos vazios seguem identificados.
+
+A homepage consulta as contagens públicas reais de cursos e materiais: catálogo vazio,
+conteúdo publicado e consulta indisponível não são tratados como o mesmo estado.
+Checkpoint: 65 testes automatizados e QA visual/interações; tipos, lint e build requeridos.

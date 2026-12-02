@@ -1,9 +1,21 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { BookOpen, FlaskConical, GraduationCap, Library, Utensils } from "lucide-react";
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import { homeFeed } from "@/lib/home-feed";
+import { normalize } from "@/lib/search";
 import { images } from "@/content/images";
 import { terms } from "@/content/dictionary";
 import type { Article, ImageRef } from "@/content/types";
+import heroPhoto from "@/assets/capa-conhecimento.jpg";
+import booksPhoto from "@/assets/biblioteca-editorial.jpg";
+import utensilsPhoto from "@/assets/utensilios-editorial.jpg";
 
 function Photo({ image, eager = false }: { image: ImageRef; eager?: boolean }) {
   return (
@@ -14,343 +26,439 @@ function Photo({ image, eager = false }: { image: ImageRef; eager?: boolean }) {
       height={image.height}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
-      className="h-full w-full object-cover"
+      decoding="async"
     />
   );
 }
-
 function Story({ article }: { article: Article }) {
   return (
-    <article className="group">
-      <Link to="/artigos/$slug" params={{ slug: article.slug }} className="block">
-        <div className="aspect-[1.4] overflow-hidden">
+    <article className="home-story">
+      <Link to="/artigos/$slug" params={{ slug: article.slug }}>
+        <div className="home-story-photo">
           <Photo image={article.image} />
         </div>
-        <p className="eyebrow mt-5 text-terracotta-strong">{article.kicker}</p>
-        <h3 className="mt-2 text-3xl leading-[1.12] text-forest group-hover:underline decoration-1 underline-offset-4">
-          {article.title}
-        </h3>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{article.dek}</p>
-        <p className="mt-4 text-xs text-muted-foreground">
-          {article.readingMinutes} min de leitura · {article.author}
+        <p className="home-kicker">{article.kicker}</p>
+        <h3>{article.title}</h3>
+        <p className="home-story-dek">{article.dek}</p>
+        <p className="home-meta">
+          <Clock3 size={14} aria-hidden /> {article.readingMinutes} min · {article.author}
         </p>
       </Link>
     </article>
   );
 }
-
+const categories = [
+  { id: "all", label: "Todas" },
+  { id: "historia", label: "História" },
+  { id: "tecnicas", label: "Técnicas" },
+  { id: "ciencia", label: "Ciência" },
+  { id: "colunas", label: "Colunas" },
+];
 export function Home({
   articles: published = [],
   featured = [],
   unavailable = false,
+  resources = { courses: null, library: null },
 }: {
   articles?: Article[];
   featured?: Article[];
   unavailable?: boolean;
+  resources?: { courses: number | null; library: number | null };
 }) {
   const { demo, cover, latest, history, science, table, column } = homeFeed(published, featured);
+  const [slide, setSlide] = useState(0);
+  const [category, setCategory] = useState("all");
+  const [query, setQuery] = useState("");
+  const slides = [cover, ...latest].slice(0, 4);
+  const activeSlide = slide % slides.length;
+  const current = slides[activeSlide] ?? cover;
+  const introduction = demo && activeSlide === 0;
+  const filtered = latest.filter((a) => category === "all" || a.section === category);
+  const dictionary = terms
+    .filter((t) => normalize(t.term + " " + t.short).includes(normalize(query)))
+    .slice(0, 9);
+  const picture = introduction
+    ? {
+        src: heroPhoto,
+        width: 1536,
+        height: 1024,
+        alt: "Mãos de um cozinheiro finalizando um prato com ervas em uma cozinha de luz natural",
+      }
+    : current.image;
   return (
-    <main id="conteudo">
+    <main id="conteudo" className="home-magazine">
       {unavailable && (
-        <p role="status" className="editorial-wrap mt-5 border-l-2 border-terracotta pl-4 text-sm">
-          A revista ao vivo está temporariamente indisponível. A edição de apresentação continua
-          acessível abaixo.
+        <p role="status" className="editorial-wrap home-service-note">
+          Conteúdo ao vivo temporariamente indisponível. Você está vendo a edição de apresentação.
         </p>
       )}
       <div className="editorial-wrap">
-        <div className="flex flex-wrap justify-between gap-2 py-5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-          <p>Gastronomia. Cultura. Conhecimento.</p>
-          <p>{demo ? "Brasil · Edição de apresentação" : "Brasil · Revista BASE"}</p>
-        </div>
-        <section aria-labelledby="capa-title" className="cover-grid">
-          <div className="min-h-72 overflow-hidden md:min-h-[36rem]">
-            <Photo image={cover.image} eager />
+        <section
+          className="home-cover"
+          aria-label="Destaques da revista"
+          aria-roledescription="carrossel"
+        >
+          <div className="home-cover-photo" key={picture.src}>
+            <Photo image={picture} eager />
+            <span className="home-photo-caption">A cozinha, vista de perto.</span>
           </div>
-          <div className="flex flex-col justify-center bg-cream p-7 sm:p-10 lg:p-12">
-            <p className="eyebrow mb-6 text-terracotta-strong">Na capa · {cover.kicker}</p>
-            <h1
-              id="capa-title"
-              className="text-[2.8rem] leading-[0.98] text-forest sm:text-6xl lg:text-[4.6rem]"
-            >
-              {!demo ? (
-                cover.title
-              ) : (
+          <div
+            className={"home-cover-copy" + (introduction ? "" : " home-cover-article")}
+            key={current.slug + String(introduction)}
+          >
+            <p className="home-kicker">
+              {introduction ? "Gastronomia · Ciência · Cultura" : current.kicker}
+            </p>
+            <h1>
+              {introduction ? (
                 <>
-                  O sabor também
-                  <br />é uma forma
-                  <br />
-                  de <em>memória.</em>
+                  O sabor começa no <em>conhecimento.</em>
                 </>
+              ) : (
+                current.title
               )}
             </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">{cover.dek}</p>
-            <Link
-              to="/artigos/$slug"
-              params={{ slug: cover.slug }}
-              className="editorial-button mt-8 self-start"
-            >
-              Ler a matéria de capa
-            </Link>
-            <p className="mt-7 text-xs text-muted-foreground">
-              {cover.author} · {cover.readingMinutes} min de leitura
+            <p className="home-cover-dek">
+              {introduction
+                ? "Da ciência por trás dos ingredientes às histórias que moldaram nossa cozinha. Um novo olhar sobre a gastronomia."
+                : current.dek}
             </p>
-          </div>
-        </section>
-        <div className="manifesto-strip">
-          <span className="eyebrow shrink-0 text-terracotta-strong">Muito além da receita</span>
-          <p className="font-serif text-2xl text-forest md:text-3xl">
-            Antes de acender o fogo, acenda a curiosidade.
-          </p>
-          <BookOpen className="hidden shrink-0 text-gold lg:block" size={24} aria-hidden />
-        </div>
-        {latest.length > 0 && (
-          <section className="section-space" aria-labelledby="ultimas">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow text-terracotta-strong">O que estamos lendo</p>
-                <h2 id="ultimas">À mesa, as últimas histórias</h2>
-              </div>
-              <Link to="/busca" search={{ q: "" }} className="text-link">
-                Explorar a revista
-              </Link>
-            </div>
-            <div className="grid gap-10 md:grid-cols-3">
-              {latest.map((article) => (
-                <Story key={article.slug} article={article} />
-              ))}
-            </div>
-          </section>
-        )}
-        <section
-          id="receitas"
-          className="section-space border-t border-border"
-          aria-labelledby="receitas-title"
-        >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow text-terracotta-strong">Da teoria à bancada</p>
-              <h2 id="receitas-title">Receitas para entender.</h2>
-            </div>
-            <Link to="/secao/$slug" params={{ slug: "receitas" }} className="text-link">
-              Caderno de receitas
-            </Link>
-          </div>
-          <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:gap-14">
-            <Link
-              to="/receitas/$slug"
-              params={{ slug: "pao-de-queijo-de-polvilho-escaldado" }}
-              className="block aspect-[1.45]"
-            >
-              <Photo image={images.paoDeQueijo} />
-            </Link>
-            <div className="flex flex-col justify-center">
-              <p className="eyebrow text-terracotta-strong">Quitandas & quitutes · Minas Gerais</p>
-              <h3 className="mt-4 text-4xl leading-tight text-forest md:text-5xl">
-                Pequeno no tamanho.
-                <br />
-                <em>Imenso na história.</em>
-              </h3>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                Pão de queijo de polvilho escaldado. Descubra o papel do amido, ajuste as porções e
-                acompanhe cada etapa do preparo.
-              </p>
-              <div className="my-6 flex flex-wrap gap-5 border-y border-border py-4 text-sm">
-                <span>55 minutos</span>
-                <span>Dificuldade média</span>
-                <span>4 porções</span>
-              </div>
-              <Link
-                to="/receitas/$slug"
-                params={{ slug: "pao-de-queijo-de-polvilho-escaldado" }}
-                className="editorial-button self-start"
-              >
-                Abrir a receita
-              </Link>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Receita demonstrativa · contém leite e ovos
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-      {science && (
-        <section
-          className="my-8 bg-forest py-16 text-forest-foreground md:py-24"
-          aria-labelledby="science-title"
-        >
-          <div className="editorial-wrap grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-20">
-            <div>
-              <FlaskConical size={32} strokeWidth={1} className="mb-6 text-gold" aria-hidden />
-              <p className="eyebrow text-gold">
-                Ciência dos alimentos{demo ? " · Apresentação" : ""}
-              </p>
-              <h2 id="science-title" className="mt-5 text-4xl leading-tight md:text-5xl">
-                {science.title}
-              </h2>
-              <p className="mt-6 leading-relaxed text-forest-foreground/80">{science.dek}</p>
+            {introduction ? (
+              <a href="#revista" className="home-button home-button-gold">
+                Explore a revista
+              </a>
+            ) : (
               <Link
                 to="/artigos/$slug"
-                params={{ slug: science.slug }}
-                className="mt-8 inline-block border-b border-gold pb-2 text-sm"
+                params={{ slug: current.slug }}
+                className="home-button home-button-gold"
               >
                 Ler a matéria
               </Link>
+            )}
+            <div className="home-cover-bottom">
+              <span>{demo ? "Edição de apresentação" : current.author}</span>
+              {slides.length > 1 && (
+                <div className="home-carousel-controls">
+                  <button
+                    type="button"
+                    aria-label="Destaque anterior"
+                    onClick={() => setSlide((value) => (value - 1 + slides.length) % slides.length)}
+                  >
+                    <ChevronLeft size={18} aria-hidden />
+                  </button>
+                  <span className="home-carousel-dots">
+                    {slides.map((a, index) => (
+                      <button
+                        key={a.slug}
+                        type="button"
+                        aria-label={
+                          "Ir para destaque: " +
+                          (demo && index === 0 ? "O sabor começa no conhecimento" : a.title)
+                        }
+                        aria-pressed={activeSlide === index}
+                        onClick={() => setSlide(index)}
+                      />
+                    ))}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Próximo destaque"
+                    onClick={() => setSlide((value) => (value + 1) % slides.length)}
+                  >
+                    <ChevronRight size={18} aria-hidden />
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="aspect-[1.4]">
+          </div>
+        </section>
+        <div className="home-edition-line">
+          <span>Para quem quer entender a cozinha, não apenas cozinhar.</span>
+          <span>{demo ? "Brasil · Edição de apresentação" : "Brasil · Revista BASE"}</span>
+        </div>
+        <nav className="home-topics" aria-label="Explore a homepage">
+          <span>Seu próximo ingrediente:</span>
+          {latest.length ? (
+            <a href="#revista">Uma boa leitura</a>
+          ) : (
+            <Link to="/busca" search={{ q: "" }}>
+              Uma boa leitura
+            </Link>
+          )}
+          <a href="#receitas">Uma nova técnica</a>
+          <a href="#dicionario-home">Uma descoberta</a>
+          <a href="#universo-base">Mais conhecimento</a>
+        </nav>
+        {latest.length > 0 && (
+          <section id="revista" className="home-section" aria-labelledby="revista-title">
+            <div className="home-section-heading">
+              <div>
+                <p className="home-kicker">O que alimenta a curiosidade</p>
+                <h2 id="revista-title">
+                  Para ler <em>sem pressa.</em>
+                </h2>
+              </div>
+              <Link to="/busca" search={{ q: "" }} className="home-text-link">
+                Todas as publicações
+              </Link>
+            </div>
+            <div className="home-filters" role="group" aria-label="Filtrar publicações por assunto">
+              {categories.map((c) => (
+                <button
+                  type="button"
+                  key={c.id}
+                  aria-pressed={category === c.id}
+                  onClick={() => setCategory(c.id)}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            <div className="home-stories" aria-live="polite">
+              {filtered.map((article) => (
+                <Story key={article.slug} article={article} />
+              ))}
+            </div>
+            {!filtered.length && (
+              <p className="home-empty" role="status">
+                Ainda não há matérias deste assunto nesta seleção. Explore outra categoria.
+              </p>
+            )}
+          </section>
+        )}
+        <section id="receitas" className="home-recipe-feature" aria-labelledby="receita-title">
+          <Link
+            to="/receitas/$slug"
+            params={{ slug: "pao-de-queijo-de-polvilho-escaldado" }}
+            className="home-recipe-photo"
+          >
+            <Photo image={images.paoDeQueijo} />
+          </Link>
+          <div className="home-recipe-copy">
+            <p className="home-kicker">Da teoria à bancada · Minas Gerais</p>
+            <h2 id="receita-title">
+              Pequeno no tamanho.
+              <br />
+              <em>Imenso na história.</em>
+            </h2>
+            <p>
+              Uma receita para entender o que acontece entre a escaldadura do polvilho e o primeiro
+              pão de queijo saindo do forno.
+            </p>
+            <div className="home-recipe-facts">
+              <span>
+                <Clock3 size={16} aria-hidden />
+                55 minutos
+              </span>
+              <span>4 porções ajustáveis</span>
+            </div>
+            <Link
+              to="/receitas/$slug"
+              params={{ slug: "pao-de-queijo-de-polvilho-escaldado" }}
+              className="home-button"
+            >
+              Cozinhar com a BASE
+            </Link>
+            <p className="home-disclosure">Receita demonstrativa · contém leite e ovos.</p>
+          </div>
+        </section>
+        {(history || column) && (
+          <section className="home-section" aria-labelledby="cultura-title">
+            <div className="home-section-heading">
+              <div>
+                <p className="home-kicker">Território, gente e memória</p>
+                <h2 id="cultura-title">
+                  Comida também é <em>cultura.</em>
+                </h2>
+              </div>
+            </div>
+            <div className="home-culture-grid">
+              {[history, column]
+                .filter((a): a is Article => !!a)
+                .map((article) => (
+                  <Story key={article.slug} article={article} />
+                ))}
+            </div>
+          </section>
+        )}
+      </div>
+      {science && (
+        <section className="home-science-band" aria-labelledby="ciencia-title">
+          <div className="editorial-wrap home-science-layout">
+            <div className="home-science-copy">
+              <p className="home-kicker">Por dentro do sabor · Ciência dos alimentos</p>
+              <h2 id="ciencia-title">{science.title}</h2>
+              <p>{science.dek}</p>
+              <Link
+                to="/artigos/$slug"
+                params={{ slug: science.slug }}
+                className="home-button home-button-gold"
+              >
+                Entenda o porquê
+              </Link>
+            </div>
+            <div className="home-science-photo">
               <Photo image={science.image} />
             </div>
           </div>
         </section>
       )}
       <div className="editorial-wrap">
-        {(history || column) && (
-          <section className="section-space" aria-labelledby="territorios-title">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow text-terracotta-strong">História & cultura</p>
-                <h2 id="territorios-title">O Brasil que vive na cozinha.</h2>
-              </div>
-            </div>
-            <div className="grid gap-12 md:grid-cols-2">
-              {history && <Story article={history} />}
-              {column && <Story article={column} />}
-            </div>
-          </section>
-        )}
-        {table && (
-          <section className="section-space border-t border-border" aria-labelledby="mesa-title">
-            <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-              <div>
-                <p className="eyebrow text-terracotta-strong">
-                  Conversas à Mesa{demo ? " · Proposta da série" : ""}
-                </p>
-                <h2 id="mesa-title" className="mt-4 text-4xl leading-tight text-forest md:text-5xl">
-                  {table.title}
-                </h2>
-                <p className="mt-5 leading-relaxed text-muted-foreground">{table.dek}</p>
-                <Link
-                  to="/artigos/$slug"
-                  params={{ slug: table.slug }}
-                  className="text-link mt-6 inline-block"
-                >
-                  {demo ? "Conhecer a proposta" : "Ler a matéria"}
-                </Link>
-              </div>
-              <div className="aspect-[1.45]">
-                <Photo image={table.image} />
-              </div>
-            </div>
-          </section>
-        )}
-        <section className="section-space border-t border-border" aria-labelledby="dict-title">
-          <div className="section-heading">
+        <section
+          id="dicionario-home"
+          className="home-section home-dictionary"
+          aria-labelledby="dicionario-title"
+        >
+          <div className="home-section-heading">
             <div>
-              <p className="eyebrow text-terracotta-strong">Um vocabulário de sabores</p>
-              <h2 id="dict-title">A cozinha, palavra por palavra.</h2>
+              <p className="home-kicker">Cada palavra, uma descoberta</p>
+              <h2 id="dicionario-title">
+                O dicionário de quem <em>cozinha.</em>
+              </h2>
             </div>
-            <Link to="/dicionario" className="text-link">
-              Explorar o dicionário
+            <Link to="/dicionario" className="home-text-link">
+              Todos os verbetes
             </Link>
           </div>
-          <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-            {terms.slice(0, 4).map((term) => (
-              <Link
-                key={term.slug}
-                to="/dicionario/$slug"
-                params={{ slug: term.slug }}
-                className="border-t border-border py-6"
-              >
-                <p className="eyebrow text-terracotta-strong">{term.category}</p>
-                <h3 className="my-3 text-3xl text-forest">{term.term}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{term.short}</p>
-              </Link>
+          <label className="home-dictionary-search">
+            <Search size={18} aria-hidden />
+            <span className="sr-only">Pesquisar no dicionário da homepage</span>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Qual palavra vamos descobrir hoje?"
+            />
+          </label>
+          <div className="home-dictionary-grid">
+            {dictionary.map((term) => (
+              <details key={term.slug}>
+                <summary>{term.term}</summary>
+                <p>{term.short}</p>
+                <Link to="/dicionario/$slug" params={{ slug: term.slug }}>
+                  Ler o verbete completo
+                </Link>
+              </details>
             ))}
+          </div>
+          {!dictionary.length && (
+            <p className="home-empty" role="status">
+              Nenhum termo encontrado. Tente outra palavra.
+            </p>
+          )}
+          <p className="home-disclosure">Verbetes da edição de apresentação.</p>
+        </section>
+        {table && (
+          <section className="home-conversation" aria-labelledby="conversa-title">
+            <div className="home-conversation-photo">
+              <Photo image={table.image} />
+            </div>
+            <div>
+              <p className="home-kicker">Conversas à Mesa{demo ? " · Série em preparação" : ""}</p>
+              <h2 id="conversa-title">
+                A cozinha começa com <em>quem a faz.</em>
+              </h2>
+              <p>{table.dek}</p>
+              <Link to="/artigos/$slug" params={{ slug: table.slug }} className="home-text-link">
+                {demo ? "Conheça a proposta da série" : "Ler a matéria"}
+              </Link>
+            </div>
+          </section>
+        )}
+        <section id="universo-base" className="home-academy" aria-labelledby="universo-title">
+          <div className="home-section-heading">
+            <div>
+              <p className="home-kicker">Aprendizado que atravessa a cozinha</p>
+              <h2 id="universo-title">
+                Conhecimento para <em>ir além.</em>
+              </h2>
+            </div>
+            <BookOpen size={30} strokeWidth={1} aria-hidden />
+          </div>
+          <p className="home-academy-intro">
+            Um lugar para estudar, consultar e transformar conhecimento em prática.
+          </p>
+          <div className="home-resource-grid">
+            <Link to="/academia">
+              <div className="home-resource-photo">
+                <Photo image={images.faca} />
+              </div>
+              <span className="home-kicker">Academia BASE</span>
+              <h3>O começo de uma boa base.</h3>
+              <p>Cursos organizados por módulos e aulas.</p>
+              <span className="home-resource-status">
+                {resources.courses === null
+                  ? "Consultar catálogo"
+                  : resources.courses === 0
+                    ? "Catálogo em preparação"
+                    : resources.courses === 1
+                      ? "1 curso publicado"
+                      : resources.courses + " cursos publicados"}
+              </span>
+            </Link>
+            <Link to="/biblioteca">
+              <div className="home-resource-photo">
+                <img
+                  src={booksPhoto}
+                  alt="Livros de estudo empilhados sobre uma mesa"
+                  loading="lazy"
+                  width={416}
+                  height={233}
+                />
+              </div>
+              <span className="home-kicker">Biblioteca BASE</span>
+              <h3>Repertório que fica.</h3>
+              <p>Materiais próprios e autorizados para consultar.</p>
+              <span className="home-resource-status">
+                {resources.library === null
+                  ? "Consultar acervo"
+                  : resources.library === 0
+                    ? "Acervo em preparação"
+                    : resources.library === 1
+                      ? "1 material publicado"
+                      : resources.library + " materiais publicados"}
+              </span>
+            </Link>
+            <Link to="/ferramentas">
+              <div className="home-resource-photo">
+                <img
+                  src={utensilsPhoto}
+                  alt="Utensílios de madeira para a cozinha"
+                  loading="lazy"
+                  width={416}
+                  height={233}
+                />
+              </div>
+              <span className="home-kicker">Ferramentas BASE</span>
+              <h3>Precisão na bancada.</h3>
+              <p>Hidratação, custos, rendimento e medidas.</p>
+              <span className="home-resource-status home-resource-available">
+                <SlidersHorizontal size={14} aria-hidden />
+                Explorar calculadoras
+              </span>
+            </Link>
           </div>
         </section>
-      </div>
-      <section className="bg-cream py-16 md:py-20" aria-labelledby="universo-title">
-        <div className="editorial-wrap">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow text-terracotta-strong">O próximo capítulo</p>
-              <h2 id="universo-title">Um universo de conhecimento.</h2>
-            </div>
-            <p className="text-sm text-muted-foreground">Em desenvolvimento</p>
-          </div>
-          <div className="grid gap-10 md:grid-cols-3">
-            {[
-              {
-                slug: "academia",
-                name: "Academia BASE",
-                text: "Fundamentos, ciência, técnicas e gestão. Aprender a cozinha em profundidade, no seu tempo.",
-                Icon: GraduationCap,
-              },
-              {
-                slug: "biblioteca",
-                name: "Biblioteca BASE",
-                text: "Um acervo de materiais próprios e autorizados para estudar, consultar e ampliar repertórios.",
-                Icon: Library,
-              },
-              {
-                slug: "selecao",
-                name: "Seleção BASE",
-                text: "Utensílios e livros escolhidos por critérios editoriais. Curadoria para equipar boas ideias.",
-                Icon: Utensils,
-              },
-            ].map(({ slug, name, text, Icon }) => (
-              <Link
-                to="/secao/$slug"
-                params={{ slug }}
-                key={slug}
-                className="border-t border-forest/40 pt-6"
-              >
-                <Icon size={30} strokeWidth={1} className="text-forest" aria-hidden />
-                <h3 className="mb-3 mt-5 text-3xl text-forest">{name}</h3>
-                <p className="leading-relaxed text-muted-foreground">{text}</p>
-                <span className="mt-5 inline-block text-xs uppercase tracking-widest text-terracotta-strong">
-                  Conheça a proposta
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-      <div className="editorial-wrap">
-        <section
-          className="section-space grid gap-12 md:grid-cols-2 md:gap-20"
-          aria-label="Faça parte da BASE"
-        >
-          <div>
-            <p className="eyebrow text-terracotta-strong">Cartas da cozinha</p>
-            <h2 className="mt-4 text-4xl text-forest">
-              Boas histórias
-              <br />
-              merecem continuar.
-            </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
-              A newsletter da BASE reunirá leituras, descobertas e ideias para levar à cozinha.
-            </p>
-            <p className="mt-6 border-l-2 border-terracotta pl-4 text-sm text-muted-foreground">
-              Inscrições em breve. Nenhum e-mail é coletado nesta edição de apresentação.
-            </p>
-          </div>
-          <div className="border border-forest/30 p-8 md:p-10">
-            <p className="eyebrow text-terracotta-strong">Clube BASE · Em breve</p>
-            <h2 className="mt-4 text-4xl text-forest">
-              Curiosidade é<br />o que nos reúne.
-            </h2>
-            <p className="mt-5 leading-relaxed text-muted-foreground">
-              Uma futura comunidade de aprendizagem, com conteúdos exclusivos, cursos e biblioteca
-              digital.
-            </p>
-            <Link
-              to="/secao/$slug"
-              params={{ slug: "clube" }}
-              className="text-link mt-6 inline-block"
-            >
-              Conhecer o Clube BASE
+        <section className="home-club" aria-labelledby="clube-title">
+          <p className="home-kicker">Seu repertório merece um lugar</p>
+          <h2 id="clube-title">
+            Guarde o que desperta
+            <br />a sua <em>curiosidade.</em>
+          </h2>
+          <p>
+            Salve leituras, organize coleções e monte seu caderno de receitas na sua conta BASE.
+          </p>
+          <div className="home-club-actions">
+            <Link to="/conta" className="home-button">
+              Meu caderno BASE
+            </Link>
+            <Link to="/clube" className="home-text-link">
+              Conheça o Clube BASE
             </Link>
           </div>
+          <p className="home-disclosure">
+            Favoritos e coleções disponíveis com login. Assinaturas pagas ainda não abertas.
+          </p>
         </section>
       </div>
     </main>

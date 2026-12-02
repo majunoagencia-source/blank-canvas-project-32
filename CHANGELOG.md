@@ -87,3 +87,12 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Homepage usa artigos reais por categoria; capa automática sem destaque manual.
 - Autoria real do CMS nos cards; sem completar seções/busca com matérias demonstrativas.
 - SQL de acesso transacional e testes de SSR/reader/homepage. Documentação antiga corrigida.
+
+
+## 0.7 — Homepage orientada pela referência em vídeo
+
+- Capa verde/creme com fotografia editorial nova e marca ampliada.
+- Destaques manuais, filtros de assunto e dicionário pesquisável/expansível.
+- Blocos fotográficos de receita, cultura, ciência e recursos; layout mobile revisado.
+- Menus/busca preservados; catálogos em preparação identificados, sem cursos/produtos fictícios.
+- Verificação visual desktop, 390 e 320 px; testes de interação e regressão.

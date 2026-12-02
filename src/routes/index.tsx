@@ -1,11 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/site/Home";
-import { publishedArticles } from "@/lib/editorial";
+import { publishedArticles, publicEditorialClient } from "@/lib/editorial";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  loader: () => publishedArticles(),
+  loader: async () => {
+    const client = publicEditorialClient();
+    const [editorial, courses, library] = await Promise.allSettled([
+      publishedArticles(),
+      client.from("courses").select("id", { count: "exact", head: true }).eq("published", true),
+      client
+        .from("library_items")
+        .select("id", { count: "exact", head: true })
+        .eq("published", true),
+    ]);
+    if (editorial.status !== "fulfilled") throw new Error("Revista indisponível.");
+    return {
+      ...editorial.value,
+      resources: {
+        courses:
+          courses.status === "fulfilled" && !courses.value.error ? courses.value.count : null,
+        library:
+          library.status === "fulfilled" && !library.value.error ? library.value.count : null,
+      },
+    };
+  },
   head: () => ({
     meta: [
       { title: "BASE — Portal Gastronômico | Conhecimento à mesa" },

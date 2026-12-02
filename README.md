@@ -71,3 +71,14 @@ Artigos premium agora têm prévia pública sem texto e leitura autenticada auto
 por RLS. Homepage usa publicações/destaques reais, sem completar as seções editoriais
 com demonstrações quando já há artigos. Autoria exibida é a cadastrada.
 Receita e dicionário continuam demonstrativos e identificados; CMS desses módulos pendente.
+
+
+## Homepage editorial 0.7 — referência visual do usuário
+
+Direção de arte baseada no vídeo Gravar_2026_12_01_22_14_30_775.mp4: fundo creme,
+marca maior, capa fotográfica/verde-escuro e tipografia editorial. Imagem nova local
+de alta resolução. Carrossel manual sem autoplay, filtros de matérias, pesquisa
+e expansão de verbetes, âncoras reais e recursos com status explícito.
+Dados reais/destaques do CMS preservados; sem preencher artigos reais com demonstrações.
+Redução de movimento respeitada; fotos aparecem sem depender de scripts.
+Procedência das imagens em ASSETS.md. Nenhuma alteração no banco ou pagamentos.

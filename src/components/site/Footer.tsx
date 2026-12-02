@@ -3,10 +3,10 @@ import { sections } from "@/content/sections";
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-forest text-forest-foreground">
+    <footer className="bg-forest text-forest-foreground">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.2fr_2fr]">
         <div>
-          <p className="font-serif text-5xl tracking-[0.18em]">BASE</p>
+          <p className="font-serif text-7xl font-semibold tracking-[0.09em]">BASE</p>
           <p className="eyebrow mt-2 text-gold">Portal Gastronômico</p>
           <p className="mt-6 max-w-sm font-serif text-lg italic">
             Para quem quer entender a cozinha, não apenas cozinhar.
@@ -76,7 +76,7 @@ export function Footer() {
       <div className="border-t border-forest-foreground/20">
         <p className="mx-auto max-w-7xl px-5 py-6 text-xs opacity-80">
           Conteúdos de apresentação são identificados nas páginas. Receita e dicionário ainda usam
-          um catálogo demonstrativo. Imagens ilustrativas geradas para o portal.
+          um catálogo demonstrativo. Imagens ilustrativas; a capa foi gerada para o portal.
         </p>
       </div>
     </footer>

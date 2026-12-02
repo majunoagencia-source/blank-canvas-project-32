@@ -85,3 +85,36 @@ e expansão de verbetes, âncoras reais e recursos com status explícito.
 Dados reais/destaques do CMS preservados; sem preencher artigos reais com demonstrações.
 Redução de movimento respeitada; fotos aparecem sem depender de scripts.
 Procedência das imagens em ASSETS.md. Nenhuma alteração no banco ou pagamentos.
+
+
+## CMS culinário 0.8 — 01/12/2026
+
+/editor-culinario, acessível pelo painel editorial: cadastro, edição, revisão e
+publicação/agendamento de receitas e verbetes. RLS: membros não escrevem; autores
+editam rascunhos próprios; editores publicam e retiram do ar. Sem exclusão definitiva
+pela interface. URL, tipo e proprietário ficam fixos; revision evita sobrescrita de
+uma versão antiga na interface. Triggers registram autoria/operação em audit_logs.
+
+Receitas: contexto, autor, origem, dificuldade, tempos (incluindo descanso), rendimento,
+ingredientes com unidades/grupos, quantidade a gosto ou fixa, etapas ordenáveis,
+equipamentos, alergênicos informados, notas, fontes, tags e SEO. Verbete: definição
+resumida/aprofundada, categoria, etimologia, relações com publicados, fontes e SEO.
+Não inferir ausência de alergênicos quando o autor não os informou.
+
+Páginas SSR, Modo Cozinha, lista de compras, homepage, dicionário A–Z e busca usam
+o catálogo publicado do Supabase. Exemplos continuam apenas quando um domínio não
+tem publicações ou na indisponibilidade explicitamente indicada. Publicar um domínio
+substitui seus exemplos no catálogo; não houve migração silenciosa de demos para reais.
+Catálogo paginado em lotes de 200, limite de segurança 10 mil registros por consulta.
+
+culinary_entries mantém cabeçalhos relacionais (autor/status/data/revisão) e documento
+JSONB validado no banco para ingredientes/etapas e definições. Normalização adicional
+para enciclopédia de ingredientes e relações avançadas é uma etapa futura. Migrations
+20261202020519 e 20261202021154 aplicadas. 24 tabelas públicas com RLS.
+
+Limites desta entrega: imagens escolhidas entre seis capas locais autorizadas, sem
+upload editorial novo; receitas/termos públicos, sem assinatura premium nesses módulos;
+sem galerias, vídeos por etapa, nutrição calculada, comentários/avaliações ou histórico
+completo restaurável. SQL executado com fixtures e rollback, sem contas falsas mantidas.
+A jornada operacional de cadastro/e-mail e a primeira conta administrativa continuam
+pendentes. Testes de formulário usam contexto controlado; isso não valida uma sessão real.

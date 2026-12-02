@@ -4,8 +4,9 @@ const COUNT_UNITS = new Set(["un"]);
 
 /** Escala a quantidade; null permanece null. Unidades contáveis arredondam para 0,5. */
 export function scaleQuantity(ing: Ingredient, base: number, target: number): number | null {
-  if (ing.quantity === null || base <= 0) return ing.quantity;
+  if (ing.scalable === false || ing.quantity === null || base <= 0) return ing.quantity;
   const raw = (ing.quantity * target) / base;
+  if (raw === 0) return 0;
   if (COUNT_UNITS.has(ing.unit)) return Math.max(0.5, Math.round(raw * 2) / 2);
   if (raw >= 10) return Math.round(raw);
   return Math.round(raw * 10) / 10;

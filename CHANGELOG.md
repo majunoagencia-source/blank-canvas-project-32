@@ -96,3 +96,13 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Blocos fotográficos de receita, cultura, ciência e recursos; layout mobile revisado.
 - Menus/busca preservados; catálogos em preparação identificados, sem cursos/produtos fictícios.
 - Verificação visual desktop, 390 e 320 px; testes de interação e regressão.
+
+
+## 0.8 — CMS real de receitas e dicionário
+
+- Editor culinário com formulários estruturados, rascunho, revisão e publicação/agendamento.
+- Conteúdo publicado integrado ao SSR, homepage, busca, A–Z, cozinha e compras.
+- Quantidades fixas/a gosto e informações de autor, equipamentos, alergênicos e fontes.
+- Tabela com RLS, validação JSONB e duas migrations; identidade imutável e revisão otimista.
+- Testes de formulário, contratos, integração de cálculos/compras e SQL com rollback.
+- Capas locais; upload e módulos avançados continuam pendentes, sem simulações silenciosas.

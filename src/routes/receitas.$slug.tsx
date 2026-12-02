@@ -1,20 +1,22 @@
 import { useState } from "react";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { getRecipe } from "@/content/recipes";
+import { resolveRecipe } from "@/lib/culinary";
 import { clampServings, formatQuantity, scaleQuantity } from "@/lib/scale";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { StructuredData } from "@/components/site/StructuredData";
 import { FavoriteButton } from "@/components/site/FavoriteButton";
 export const Route = createFileRoute("/receitas/$slug")({
-  loader: ({ params }) => {
-    const r = getRecipe(params.slug);
+  loader: async ({ params }) => {
+    const r = await resolveRecipe(params.slug);
     if (!r) throw notFound();
     return r;
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.title} — BASE` : "Receita — BASE" },
-      { name: "description", content: loaderData?.dek ?? "" },
+      {
+        title: loaderData ? `${loaderData.seoTitle || loaderData.title} — BASE` : "Receita — BASE",
+      },
+      { name: "description", content: loaderData?.seoDescription || loaderData?.dek || "" },
       { property: "og:title", content: loaderData?.title ?? "BASE" },
       { property: "og:description", content: loaderData?.dek ?? "" },
       { property: "og:type", content: "article" },
@@ -49,16 +51,23 @@ function RecipePage() {
           recipeYield: `${r.baseServings} porções`,
           prepTime: `PT${r.prepMinutes}M`,
           cookTime: `PT${r.cookMinutes}M`,
-          totalTime: `PT${r.prepMinutes + r.cookMinutes}M`,
+          totalTime: `PT${r.prepMinutes + r.cookMinutes + (r.restMinutes ?? 0)}M`,
           recipeIngredient: r.ingredients.map(
             (i) => `${formatQuantity(i.quantity, i.unit)} ${i.name}`,
           ),
           recipeInstructions: r.steps.map((s) => ({ "@type": "HowToStep", text: s.text })),
         }}
       />
-      <p className="eyebrow text-terracotta-strong">Receita demonstrativa · {r.origin}</p>
+      <p className="eyebrow text-terracotta-strong">
+        {r.demonstration ? "Receita demonstrativa" : "Receita BASE"} · {r.origin}
+      </p>
       <h1 className="mt-4 text-4xl md:text-6xl">{r.title}</h1>
       <p className="mt-4 text-lg text-muted-foreground">{r.dek}</p>
+      {r.author && <p className="mt-3 text-sm">Por {r.author}</p>}
+      <p className="mt-3 text-sm">
+        {r.prepMinutes} min de preparo · {r.cookMinutes} min de cocção · {r.restMinutes ?? 0} min de
+        descanso · {r.difficulty}
+      </p>
       <div className="mt-5">
         <FavoriteButton kind="receita" slug={r.slug} title={r.title} />
       </div>
@@ -125,6 +134,9 @@ function RecipePage() {
                       {formatQuantity(scaleQuantity(i, r.baseServings, servings), i.unit)}
                     </strong>{" "}
                     {i.name}
+                    {i.group ? ` · ${i.group}` : ""}
+                    {i.scalable === false ? " · quantidade fixa" : ""}
+                    {i.quantity === null ? " · a gosto" : ""}
                     {i.note ? ` (${i.note})` : ""}
                   </span>
                 </label>
@@ -132,8 +144,13 @@ function RecipePage() {
             ))}
           </ul>
           <p className="mt-4 text-sm text-muted-foreground">
-            Contém leite e ovos. Tempos de forno não escalam com as porções. Para meio ovo, bata e
-            use metade; o checklist dura apenas nesta página.
+            {r.demonstration
+              ? "Contém leite e ovos."
+              : r.allergens?.length
+                ? "Alergênicos informados: " + r.allergens.join(", ") + "."
+                : "Alergênicos não informados pelo autor. Confira os ingredientes e riscos de contaminação cruzada."}{" "}
+            Tempos não escalam com as porções. Quantidades fixas permanecem iguais; confira as
+            observações.
           </p>
         </section>
         <section aria-labelledby="modo">
@@ -164,6 +181,26 @@ function RecipePage() {
           </ul>
         </section>
       </div>
+      {!!r.equipment?.length && (
+        <section className="mt-9">
+          <h2 className="text-3xl">Equipamentos</h2>
+          <ul>
+            {r.equipment.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {!!r.references?.length && (
+        <section className="mt-9">
+          <h2 className="text-3xl">Referências</h2>
+          <ul>
+            {r.references.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

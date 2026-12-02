@@ -1,9 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getRecipe } from "@/content/recipes";
+import { resolveRecipe } from "@/lib/culinary";
 import { KitchenMode } from "@/components/site/KitchenMode";
 export const Route = createFileRoute("/cozinha/$slug")({
-  loader: ({ params }) => {
-    const recipe = getRecipe(params.slug);
+  loader: async ({ params }) => {
+    const recipe = await resolveRecipe(params.slug);
     if (!recipe) throw notFound();
     return recipe;
   },

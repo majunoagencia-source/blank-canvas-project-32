@@ -43,9 +43,19 @@ export type Ingredient = {
   unit: string;
   name: string;
   note?: string;
+  group?: string;
+  scalable?: boolean;
 };
 
 export type Recipe = {
+  demonstration?: boolean;
+  author?: string;
+  allergens?: string[];
+  equipment?: string[];
+  references?: string[];
+  restMinutes?: number;
+  seoTitle?: string;
+  seoDescription?: string;
   slug: string;
   title: string;
   dek: string;
@@ -62,6 +72,11 @@ export type Recipe = {
 };
 
 export type DictionaryTerm = {
+  demonstration?: boolean;
+  etymology?: string;
+  references?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
   slug: string;
   term: string;
   category: "Técnica" | "Ingrediente" | "Utensílio" | "Preparo" | "Ciência";

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
-import { recipes } from "@/content/recipes";
+import type { Recipe } from "@/content/types";
 import { makeShoppingList, parseSelections } from "@/lib/kitchen";
 import type { ShoppingItem } from "@/lib/kitchen";
 import { useAuth } from "@/lib/auth-context";
@@ -18,11 +18,17 @@ const listSchema = z.object({
   name: z.string(),
   items: z.array(itemSchema).max(500),
 });
-export function ShoppingList({ initialRecipes }: { initialRecipes: string }) {
+export function ShoppingList({
+  initialRecipes,
+  recipes,
+}: {
+  initialRecipes: string;
+  recipes: Recipe[];
+}) {
   const { user } = useAuth();
   const [selection, setSelection] = useState(initialRecipes);
   const [items, setItems] = useState<ShoppingItem[]>(() =>
-    makeShoppingList(parseSelections(initialRecipes)),
+    makeShoppingList(parseSelections(initialRecipes, recipes), recipes),
   );
   const [name, setName] = useState("Minha lista de compras");
   const [saved, setSaved] = useState<z.infer<typeof listSchema>[]>([]);
@@ -39,7 +45,7 @@ export function ShoppingList({ initialRecipes }: { initialRecipes: string }) {
     } catch {
       setMessage("Não foi possível recuperar a lista deste navegador.");
     }
-  }, [initialRecipes]);
+  }, [initialRecipes, recipes]);
   useEffect(() => {
     let active = true;
     setSaved([]);
@@ -81,12 +87,12 @@ export function ShoppingList({ initialRecipes }: { initialRecipes: string }) {
         className="mt-8 max-w-2xl space-y-5"
         onSubmit={(e) => {
           e.preventDefault();
-          const values = parseSelections(selection);
+          const values = parseSelections(selection, recipes);
           if (!values.length) {
             setMessage("Escolha ao menos uma receita válida.");
             return;
           }
-          change(makeShoppingList(values));
+          change(makeShoppingList(values, recipes));
           setMessage("Lista gerada com as porções selecionadas.");
         }}
       >

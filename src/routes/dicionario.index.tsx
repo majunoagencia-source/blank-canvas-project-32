@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { terms } from "@/content/dictionary";
+import { culinaryCatalog } from "@/lib/culinary";
 import { normalize } from "@/lib/search";
 export const Route = createFileRoute("/dicionario/")({
+  loader: culinaryCatalog,
   head: () => ({
     meta: [
       { title: "Dicionário — BASE" },
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/dicionario/")({
   component: Dic,
 });
 function Dic() {
+  const { terms, unavailable } = Route.useLoaderData();
   const [q, setQ] = useState("");
   const [letter, setLetter] = useState("");
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -27,6 +29,16 @@ function Dic() {
   return (
     <main className="mx-auto max-w-4xl px-5 py-12">
       <h1 className="text-5xl">Dicionário</h1>
+      {terms.some((t) => t.demonstration) && (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Edição de apresentação. Os verbetes cadastrados no CMS aparecerão aqui após publicação.
+        </p>
+      )}
+      {unavailable && (
+        <p role="status" className="mt-4">
+          Consulta ao dicionário indisponível; exibindo a edição de apresentação.
+        </p>
+      )}
       <label htmlFor="dq" className="sr-only">
         Pesquisar termo
       </label>

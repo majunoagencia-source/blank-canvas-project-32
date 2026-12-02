@@ -183,6 +183,9 @@ function AdminWorkspace({ userId, editor }: { userId: string; editor: boolean })
     <main className="editorial-wrap section-space">
       <p className="eyebrow text-terracotta-strong">BASE · Gestão de conteúdo</p>
       <h1 className="mt-3 text-5xl text-forest">Painel editorial</h1>
+      <Link to="/editor-culinario" className="editorial-button mt-5">
+        Gerenciar receitas e dicionário
+      </Link>
       <Link to="/gestao" className="text-link mt-5 inline-block">
         Gerenciar ensino, acervo e planos
       </Link>

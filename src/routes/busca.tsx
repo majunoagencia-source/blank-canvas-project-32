@@ -1,10 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { kindLabel, search, normalize } from "@/lib/search";
+import { culinaryCatalog, culinarySearch } from "@/lib/culinary";
 import { publishedArticles } from "@/lib/editorial";
 import { articles } from "@/content/articles";
 import { ResultLink } from "@/components/site/ResultLink";
 export const Route = createFileRoute("/busca")({
-  loader: () => publishedArticles(),
+  loader: async () => {
+    const [editorial, culinary] = await Promise.all([publishedArticles(), culinaryCatalog()]);
+    return { ...editorial, culinary };
+  },
   validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "" }),
   head: () => ({
     meta: [
@@ -38,15 +42,17 @@ function Busca() {
         title: a.title,
         summary: a.dek,
       }));
-  const local = live.articles.length ? candidates.filter((r) => r.kind !== "artigo") : candidates;
+  const local = live.articles.length ? [] : candidates.filter((r) => r.kind === "artigo");
+  const culinary = culinarySearch(q, live.culinary);
   const results = [
     ...published,
+    ...culinary,
     ...local.filter((r) => !published.some((p) => p.kind === r.kind && p.slug === r.slug)),
   ];
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
       <h1 className="text-5xl">Busca</h1>
-      {live.unavailable && (
+      {(live.unavailable || live.culinary.unavailable) && (
         <p role="status" className="mt-4 text-sm">
           A busca no conteúdo ao vivo está indisponível. Os resultados abaixo são da edição de
           apresentação.

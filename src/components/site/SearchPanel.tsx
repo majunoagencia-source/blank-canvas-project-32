@@ -2,6 +2,10 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { kindLabel, search, normalize } from "@/lib/search";
+import { culinaryCatalog, culinarySearch } from "@/lib/culinary";
+import { recipes } from "@/content/recipes";
+import { terms } from "@/content/dictionary";
+import type { Recipe, DictionaryTerm } from "@/content/types";
 import { publishedArticles } from "@/lib/editorial";
 import type { Article } from "@/content/types";
 import { ResultLink } from "./ResultLink";
@@ -11,14 +15,19 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const listId = useId();
+  const [culinary, setCulinary] = useState<{ recipes: Recipe[]; terms: DictionaryTerm[] }>({
+    recipes,
+    terms,
+  });
   const [live, setLive] = useState<Article[]>([]);
   const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
     let active = true;
-    void publishedArticles().then((result) => {
+    void Promise.all([publishedArticles(), culinaryCatalog()]).then(([result, catalog]) => {
       if (active) {
         setLive(result.articles);
-        setUnavailable(result.unavailable);
+        setCulinary(catalog);
+        setUnavailable(result.unavailable || catalog.unavailable);
       }
     });
     return () => {
@@ -27,7 +36,7 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
   }, []);
   const results = useMemo(() => {
     const candidates = search(q);
-    const local = live.length ? candidates.filter((r) => r.kind !== "artigo") : candidates;
+    const local = live.length ? [] : candidates.filter((r) => r.kind === "artigo");
     if (!q.trim()) return local;
     const words = normalize(q).split(/\s+/);
     const published = live
@@ -39,9 +48,10 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
       .map((a) => ({ kind: "artigo" as const, slug: a.slug, title: a.title, summary: a.dek }));
     return [
       ...published,
+      ...culinarySearch(q, culinary),
       ...local.filter((r) => !published.some((p) => p.kind === r.kind && p.slug === r.slug)),
     ].slice(0, 8);
-  }, [q, live]);
+  }, [q, live, culinary]);
 
   useEffect(() => {
     inputRef.current?.focus();

@@ -1,5 +1,6 @@
 import { normalize } from "./search";
-import { recipes, getRecipe } from "@/content/recipes";
+import { recipes } from "@/content/recipes";
+import type { Recipe } from "@/content/types";
 import { clampServings, scaleQuantity } from "./scale";
 export type ShoppingItem = {
   name: string;
@@ -8,22 +9,25 @@ export type ShoppingItem = {
   checked: boolean;
 };
 export type RecipeSelection = { slug: string; servings: number };
-export function parseSelections(value: string): RecipeSelection[] {
+export function parseSelections(value: string, catalog: Recipe[] = recipes): RecipeSelection[] {
   return value
     .split(",")
     .slice(0, 20)
     .flatMap((part) => {
       const [slug, count] = part.split(":");
-      if (!slug || !getRecipe(slug)) return [];
+      if (!slug || !catalog.some((r) => r.slug === slug)) return [];
       const servings = Number(count);
       if (!Number.isFinite(servings) || servings < 1 || servings > 24) return [];
       return [{ slug, servings: clampServings(servings) }];
     });
 }
-export function makeShoppingList(selections: RecipeSelection[]): ShoppingItem[] {
+export function makeShoppingList(
+  selections: RecipeSelection[],
+  catalog: Recipe[] = recipes,
+): ShoppingItem[] {
   const items = new Map<string, ShoppingItem>();
   for (const selection of selections) {
-    const recipe = recipes.find((r) => r.slug === selection.slug);
+    const recipe = catalog.find((r) => r.slug === selection.slug);
     if (!recipe) continue;
     for (const ingredient of recipe.ingredients) {
       const scaled = scaleQuantity(ingredient, recipe.baseServings, selection.servings);

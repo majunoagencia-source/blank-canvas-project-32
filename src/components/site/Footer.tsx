@@ -75,8 +75,8 @@ export function Footer() {
       </div>
       <div className="border-t border-forest-foreground/20">
         <p className="mx-auto max-w-7xl px-5 py-6 text-xs opacity-80">
-          Conteúdos de apresentação são identificados nas páginas. Receita e dicionário ainda usam
-          um catálogo demonstrativo. Imagens ilustrativas; a capa foi gerada para o portal.
+          Conteúdos de apresentação são identificados nas páginas e cedem lugar às publicações da
+          equipe. Imagens ilustrativas; a capa foi gerada para o portal.
         </p>
       </div>
     </footer>

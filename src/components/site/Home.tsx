@@ -11,8 +11,9 @@ import {
 import { homeFeed } from "@/lib/home-feed";
 import { normalize } from "@/lib/search";
 import { images } from "@/content/images";
-import { terms } from "@/content/dictionary";
-import type { Article, ImageRef } from "@/content/types";
+import { terms as demoTerms } from "@/content/dictionary";
+import { recipes as demoRecipes } from "@/content/recipes";
+import type { Article, ImageRef, Recipe, DictionaryTerm } from "@/content/types";
 import heroPhoto from "@/assets/capa-conhecimento.jpg";
 import booksPhoto from "@/assets/biblioteca-editorial.jpg";
 import utensilsPhoto from "@/assets/utensilios-editorial.jpg";
@@ -58,11 +59,17 @@ export function Home({
   articles: published = [],
   featured = [],
   unavailable = false,
+  culinary = {
+    recipes: demoRecipes.map((r) => ({ ...r, demonstration: true })),
+    terms: demoTerms.map((t) => ({ ...t, demonstration: true })),
+    unavailable: false,
+  },
   resources = { courses: null, library: null },
 }: {
   articles?: Article[];
   featured?: Article[];
   unavailable?: boolean;
+  culinary?: { recipes: Recipe[]; terms: DictionaryTerm[]; unavailable: boolean } | undefined;
   resources?: { courses: number | null; library: number | null };
 }) {
   const { demo, cover, latest, history, science, table, column } = homeFeed(published, featured);
@@ -74,7 +81,8 @@ export function Home({
   const current = slides[activeSlide] ?? cover;
   const introduction = demo && activeSlide === 0;
   const filtered = latest.filter((a) => category === "all" || a.section === category);
-  const dictionary = terms
+  const recipe = culinary.recipes[0];
+  const dictionary = culinary.terms
     .filter((t) => normalize(t.term + " " + t.short).includes(normalize(query)))
     .slice(0, 9);
   const picture = introduction
@@ -87,7 +95,7 @@ export function Home({
     : current.image;
   return (
     <main id="conteudo" className="home-magazine">
-      {unavailable && (
+      {(unavailable || culinary.unavailable) && (
         <p role="status" className="editorial-wrap home-service-note">
           Conteúdo ao vivo temporariamente indisponível. Você está vendo a edição de apresentação.
         </p>
@@ -227,42 +235,43 @@ export function Home({
             )}
           </section>
         )}
-        <section id="receitas" className="home-recipe-feature" aria-labelledby="receita-title">
-          <Link
-            to="/receitas/$slug"
-            params={{ slug: "pao-de-queijo-de-polvilho-escaldado" }}
-            className="home-recipe-photo"
-          >
-            <Photo image={images.paoDeQueijo} />
-          </Link>
-          <div className="home-recipe-copy">
-            <p className="home-kicker">Da teoria à bancada · Minas Gerais</p>
-            <h2 id="receita-title">
-              Pequeno no tamanho.
-              <br />
-              <em>Imenso na história.</em>
-            </h2>
-            <p>
-              Uma receita para entender o que acontece entre a escaldadura do polvilho e o primeiro
-              pão de queijo saindo do forno.
-            </p>
-            <div className="home-recipe-facts">
-              <span>
-                <Clock3 size={16} aria-hidden />
-                55 minutos
-              </span>
-              <span>4 porções ajustáveis</span>
-            </div>
-            <Link
-              to="/receitas/$slug"
-              params={{ slug: "pao-de-queijo-de-polvilho-escaldado" }}
-              className="home-button"
-            >
-              Cozinhar com a BASE
+        {recipe && (
+          <section id="receitas" className="home-recipe-feature" aria-labelledby="receita-title">
+            <Link to="/receitas/$slug" params={{ slug: recipe.slug }} className="home-recipe-photo">
+              <Photo image={recipe.image} />
             </Link>
-            <p className="home-disclosure">Receita demonstrativa · contém leite e ovos.</p>
-          </div>
-        </section>
+            <div className="home-recipe-copy">
+              <p className="home-kicker">Da teoria à bancada · {recipe.origin}</p>
+              <h2 id="receita-title">
+                {recipe.demonstration ? (
+                  <>
+                    Pequeno no tamanho.
+                    <br />
+                    <em>Imenso na história.</em>
+                  </>
+                ) : (
+                  recipe.title
+                )}
+              </h2>
+              <p>{recipe.dek}</p>
+              <div className="home-recipe-facts">
+                <span>
+                  <Clock3 size={16} aria-hidden />
+                  {recipe.prepMinutes + recipe.cookMinutes + (recipe.restMinutes ?? 0)} minutos
+                </span>
+                <span>{recipe.baseServings} porções ajustáveis</span>
+              </div>
+              <Link to="/receitas/$slug" params={{ slug: recipe.slug }} className="home-button">
+                Cozinhar com a BASE
+              </Link>
+              <p className="home-disclosure">
+                {recipe.demonstration
+                  ? "Receita demonstrativa · contém leite e ovos."
+                  : "Receita de " + recipe.author}
+              </p>
+            </div>
+          </section>
+        )}
         {(history || column) && (
           <section className="home-section" aria-labelledby="cultura-title">
             <div className="home-section-heading">
@@ -346,7 +355,11 @@ export function Home({
               Nenhum termo encontrado. Tente outra palavra.
             </p>
           )}
-          <p className="home-disclosure">Verbetes da edição de apresentação.</p>
+          <p className="home-disclosure">
+            {culinary.terms.some((t) => t.demonstration)
+              ? "Verbetes da edição de apresentação."
+              : "Verbetes publicados pela equipe editorial BASE."}
+          </p>
         </section>
         {table && (
           <section className="home-conversation" aria-labelledby="conversa-title">

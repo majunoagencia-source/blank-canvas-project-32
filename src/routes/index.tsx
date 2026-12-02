@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { culinaryCatalog } from "@/lib/culinary";
 import { Home } from "@/components/site/Home";
 import { publishedArticles, publicEditorialClient } from "@/lib/editorial";
 
@@ -7,17 +8,20 @@ import { publishedArticles, publicEditorialClient } from "@/lib/editorial";
 export const Route = createFileRoute("/")({
   loader: async () => {
     const client = publicEditorialClient();
-    const [editorial, courses, library] = await Promise.allSettled([
+    const [editorial, courses, library, culinary] = await Promise.allSettled([
       publishedArticles(),
+      // Counts and culinary catalog run independently in the same SSR request.
       client.from("courses").select("id", { count: "exact", head: true }).eq("published", true),
       client
         .from("library_items")
         .select("id", { count: "exact", head: true })
         .eq("published", true),
+      culinaryCatalog(),
     ]);
     if (editorial.status !== "fulfilled") throw new Error("Revista indisponível.");
     return {
       ...editorial.value,
+      culinary: culinary.status === "fulfilled" ? culinary.value : undefined,
       resources: {
         courses:
           courses.status === "fulfilled" && !courses.value.error ? courses.value.count : null,

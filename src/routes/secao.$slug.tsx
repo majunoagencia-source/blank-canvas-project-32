@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { getSection } from "@/content/sections";
 import { articles } from "@/content/articles";
-import { recipes } from "@/content/recipes";
+import { culinaryCatalog } from "@/lib/culinary";
 import { ResultLink } from "@/components/site/ResultLink";
 import { publishedArticles } from "@/lib/editorial";
 export const Route = createFileRoute("/secao/$slug")({
@@ -13,7 +13,8 @@ export const Route = createFileRoute("/secao/$slug")({
     if (!s) throw notFound();
     const live =
       s.status === "disponivel" ? await publishedArticles() : { articles: [], unavailable: false };
-    return { ...s, live };
+    const culinary = s.slug === "receitas" ? await culinaryCatalog() : null;
+    return { ...s, live, culinary };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/secao/$slug")({
     const s = Route.useLoaderData();
     const items =
       s.slug === "receitas"
-        ? recipes.map((r) => ({
+        ? (s.culinary?.recipes ?? []).map((r) => ({
             kind: "receita" as const,
             slug: r.slug,
             title: r.title,
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/secao/$slug")({
       <main className="mx-auto max-w-4xl px-5 py-12">
         <h1 className="text-5xl">{s.name}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{s.description}</p>
-        {s.live.unavailable && (
+        {(s.live.unavailable || s.culinary?.unavailable) && (
           <p role="status" className="mt-4 text-sm">
             O conteúdo ao vivo está indisponível; exibindo a edição de apresentação.
           </p>

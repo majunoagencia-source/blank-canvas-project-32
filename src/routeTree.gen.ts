@@ -17,6 +17,7 @@ import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as ClubeRouteImport } from './routes/clube'
 import { Route as ComprasRouteImport } from './routes/compras'
 import { Route as ContaRouteImport } from './routes/conta'
+import { Route as EditorCulinarioRouteImport } from './routes/editor-culinario'
 import { Route as FerramentasRouteImport } from './routes/ferramentas'
 import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as ArtigosSlugRouteImport } from './routes/artigos.$slug'
@@ -66,6 +67,11 @@ const ComprasRoute = ComprasRouteImport.update({
 const ContaRoute = ContaRouteImport.update({
   id: '/conta',
   path: '/conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorCulinarioRoute = EditorCulinarioRouteImport.update({
+  id: '/editor-culinario',
+  path: '/editor-culinario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FerramentasRoute = FerramentasRouteImport.update({
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/clube': typeof ClubeRoute
   '/compras': typeof ComprasRoute
   '/conta': typeof ContaRoute
+  '/editor-culinario': typeof EditorCulinarioRoute
   '/ferramentas': typeof FerramentasRoute
   '/gestao': typeof GestaoRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/clube': typeof ClubeRoute
   '/compras': typeof ComprasRoute
   '/conta': typeof ContaRoute
+  '/editor-culinario': typeof EditorCulinarioRoute
   '/ferramentas': typeof FerramentasRoute
   '/gestao': typeof GestaoRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   '/clube': typeof ClubeRoute
   '/compras': typeof ComprasRoute
   '/conta': typeof ContaRoute
+  '/editor-culinario': typeof EditorCulinarioRoute
   '/ferramentas': typeof FerramentasRoute
   '/gestao': typeof GestaoRoute
   '/artigos/$slug': typeof ArtigosSlugRoute
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
     | '/clube'
     | '/compras'
     | '/conta'
+    | '/editor-culinario'
     | '/ferramentas'
     | '/gestao'
     | '/artigos/$slug'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
     | '/clube'
     | '/compras'
     | '/conta'
+    | '/editor-culinario'
     | '/ferramentas'
     | '/gestao'
     | '/artigos/$slug'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '/clube'
     | '/compras'
     | '/conta'
+    | '/editor-culinario'
     | '/ferramentas'
     | '/gestao'
     | '/artigos/$slug'
@@ -252,6 +264,7 @@ export interface RootRouteChildren {
   ClubeRoute: typeof ClubeRoute
   ComprasRoute: typeof ComprasRoute
   ContaRoute: typeof ContaRoute
+  EditorCulinarioRoute: typeof EditorCulinarioRoute
   FerramentasRoute: typeof FerramentasRoute
   GestaoRoute: typeof GestaoRoute
   ArtigosSlugRoute: typeof ArtigosSlugRoute
@@ -320,6 +333,13 @@ declare module '@tanstack/react-router' {
       path: '/conta'
       fullPath: '/conta'
       preLoaderRoute: typeof ContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editor-culinario': {
+      id: '/editor-culinario'
+      path: '/editor-culinario'
+      fullPath: '/editor-culinario'
+      preLoaderRoute: typeof EditorCulinarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ferramentas': {
@@ -404,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubeRoute: ClubeRoute,
   ComprasRoute: ComprasRoute,
   ContaRoute: ContaRoute,
+  EditorCulinarioRoute: EditorCulinarioRoute,
   FerramentasRoute: FerramentasRoute,
   GestaoRoute: GestaoRoute,
   ArtigosSlugRoute: ArtigosSlugRoute,

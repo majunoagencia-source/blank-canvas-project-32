@@ -106,3 +106,9 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Tabela com RLS, validação JSONB e duas migrations; identidade imutável e revisão otimista.
 - Testes de formulário, contratos, integração de cálculos/compras e SQL com rollback.
 - Capas locais; upload e módulos avançados continuam pendentes, sem simulações silenciosas.
+
+## 2026-12-03 — Prioridade de lançamento
+
+- Registrada decisão de adiar novas fotografias e priorizar operação, administração,
+  Mercado Pago em testes, domínio e validação para lançamento.
+- Sem alterações no código, banco, credenciais ou hospedagem nesta atualização.

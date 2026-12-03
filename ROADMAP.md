@@ -65,3 +65,21 @@ Sem credenciais ou conteúdo do dono, continuar implementação independente; n�
 inventar preços, pessoas, cursos ou métricas. Não reescrever histórico publicado.
 Rodar tipos/lint/testes/build e SQL apropriado, commit/push, comparar SHA Lovable.
 Sincronização GitHub não comprova publicação da nova versão no domínio público.
+
+## Prioridade de lançamento — 03/12/2026
+
+O usuário adiou a produção e aplicação de novas fotografias. As duas imagens
+experimentais estão fora do checkout, em outputs/fotografias-base; não foram
+integradas à aplicação nem publicadas.
+
+Ordem acordada para a próxima implementação:
+1. Auditar os fluxos existentes, corrigir falhas e distinguir demonstração de função real.
+2. Configurar a conta administrativa real e validar cadastro, e-mail e recuperação.
+3. Configurar Mercado Pago em testes e validar pagamento, acesso e cancelamento.
+4. Preparar domínio, HTTPS, redirects de autenticação, canonical e sitemap.
+5. Validar segurança, acessibilidade, navegação móvel e critérios de lançamento.
+
+Domínio, identidade da conta administrativa e credenciais ainda precisam ser
+fornecidos/configurados pelo titular nos canais apropriados. Não armazenar secrets
+no GitHub nem solicitá-los pelo chat. Produção financeira depende de validação e
+autorização explícita. Este registro altera prioridades, não implementa esses itens.

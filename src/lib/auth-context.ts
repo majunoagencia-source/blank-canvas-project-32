@@ -1,7 +1,14 @@
 import { createContext, useContext } from "react";
 import type { User } from "@supabase/supabase-js";
 import { z } from "zod";
-export type AuthState = { user: User | null; roles: string[]; loading: boolean; error: string };
+export type AuthState = {
+  user: User | null;
+  roles: string[];
+  loading: boolean;
+  error: string;
+  recoveryRequired?: boolean;
+  finishRecovery?: () => void;
+};
 export const AuthContext = createContext<AuthState>({
   user: null,
   roles: [],

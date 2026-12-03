@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { AuthContext, type AuthState } from "./auth-context";
 import { getSupabase } from "@/lib/supabase/client";
@@ -9,6 +10,8 @@ const rolesSchema = z.array(
 );
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [recoveryUserId, setRecoveryUserId] = useState<string | null>(null);
+  const finishRecovery = useCallback(() => setRecoveryUserId(null), []);
   const [state, setState] = useState<AuthState>({
     user: null,
     roles: [],
@@ -50,9 +53,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     void refresh();
     // Do not await Supabase calls inside onAuthStateChange: run after its lock is released.
-    const { data } = client.auth.onAuthStateChange(() => {
+    const { data } = client.auth.onAuthStateChange((event, session) => {
+      // Invalidate in-flight lookups immediately, before the deferred refresh.
+      generation++;
+      setState((previous) =>
+        session && previous.user?.id === session.user.id
+          ? previous
+          : { user: null, roles: [], loading: !!session, error: "" },
+      );
+      if (!session) {
+        setRecoveryUserId(null);
+        return;
+      }
+      if (event === "PASSWORD_RECOVERY") setRecoveryUserId(session.user.id);
+      else setRecoveryUserId((previous) => (previous === session.user.id ? previous : null));
+      const eventGeneration = generation;
       setTimeout(() => {
-        if (active) void refresh();
+        if (active && generation === eventGeneration) void refresh();
       }, 0);
     });
     return () => {
@@ -61,5 +78,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       data.subscription.unsubscribe();
     };
   }, []);
-  return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>;
+  const recoveryRequired = !!state.user && recoveryUserId === state.user.id;
+  return (
+    <AuthContext.Provider value={{ ...state, recoveryRequired, finishRecovery }}>
+      {recoveryRequired && (
+        <aside role="status" className="bg-forest px-5 py-4 text-center text-cream">
+          Seu link de recuperação foi reconhecido.{" "}
+          <Link to="/conta" className="underline underline-offset-4">
+            Definir nova senha
+          </Link>
+        </aside>
+      )}
+      {children}
+    </AuthContext.Provider>
+  );
 }

@@ -104,3 +104,11 @@ sem galerias, vídeos por etapa, nutrição calculada, comentários/avaliações
 completo restaurável. SQL executado com fixtures e rollback, sem contas falsas mantidas.
 A jornada operacional de cadastro/e-mail e a primeira conta administrativa continuam
 pendentes. Testes de formulário usam contexto controlado; isso não valida uma sessão real.
+
+## Recuperação 0.9
+
+Logout e troca de conta invalidam imediatamente consultas em andamento e limpam
+papéis locais da identidade anterior. Recuperação é sinal de UI ligado ao usuário
+verificado, nunca autorização administrativa. Formulário confirma a nova senha;
+updateUser e banco continuam responsáveis por validar sessão e acesso. Sem novos
+secrets ou mudanças nas políticas. Teste de e-mail real e primeira conta pendentes.

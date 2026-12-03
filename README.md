@@ -115,3 +115,10 @@ sem galerias, vídeos por etapa, nutrição calculada, comentários/avaliações
 completo restaurável. SQL executado com fixtures e rollback, sem contas falsas mantidas.
 A jornada operacional de cadastro/e-mail e a primeira conta administrativa continuam
 pendentes. Testes de formulário usam contexto controlado; isso não valida uma sessão real.
+
+## Preparação de lançamento 0.9
+
+Leia LAUNCH.md para a sequência de domínio, autenticação real, administrador e
+Mercado Pago em testes. Domínio pretendido: www.basegastronomia.com.br, ainda sem
+registro/DNS/HTTPS verificados. A recuperação agora é reconhecida em qualquer rota;
+a confirmação de nova senha é obrigatória. E-mail e checkout reais ainda pendentes.

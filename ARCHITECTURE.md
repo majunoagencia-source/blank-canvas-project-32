@@ -118,3 +118,11 @@ sem galerias, vídeos por etapa, nutrição calculada, comentários/avaliações
 completo restaurável. SQL executado com fixtures e rollback, sem contas falsas mantidas.
 A jornada operacional de cadastro/e-mail e a primeira conta administrativa continuam
 pendentes. Testes de formulário usam contexto controlado; isso não valida uma sessão real.
+
+## Sessão e recuperação 0.9
+
+AuthProvider captura PASSWORD_RECOVERY globalmente, associa o aviso ao usuário
+verificado e fornece conclusão explícita após updateUser. O estado fica somente na
+memória do provider; não persiste tokens ou marcadores adicionais. A geração das
+consultas é invalidada no evento antes do refresh adiado; timers obsoletos não
+revalidam uma sessão antiga. Não altera RLS nem autoriza papéis no cliente.

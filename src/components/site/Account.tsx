@@ -18,14 +18,16 @@ export function Account() {
   const [mode, setMode] = useState<"login" | "register" | "recover" | "password">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    const { data } = getSupabase().auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setMode("password");
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
+    if (auth.recoveryRequired) {
+      setMode("password");
+      setPassword("");
+      setConfirmation("");
+    }
+  }, [auth.recoveryRequired]);
   async function submit(event: FormEvent) {
     event.preventDefault();
     setMessage("");
@@ -41,10 +43,14 @@ export function Account() {
           "Se o endereço estiver cadastrado, você receberá as instruções. O link usa o endereço autorizado nas configurações de autenticação.",
         );
       } else if (mode === "password") {
+        if (!auth.user) throw new Error("Entre na conta ou solicite um novo link de recuperação.");
+        if (password !== confirmation) throw new Error("As senhas não coincidem.");
         if (password.length < 10 || password.length > 128)
           throw new Error("Use uma senha de 10 a 128 caracteres.");
         const { error } = await client.auth.updateUser({ password });
         if (error) throw new Error(authError(error.code));
+        auth.finishRecovery?.();
+        setConfirmation("");
         setMessage("Senha atualizada.");
         setPassword("");
         setMode("login");
@@ -183,6 +189,21 @@ export function Account() {
                   autoComplete={mode === "login" ? "current-password" : "new-password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  className="form-input"
+                />
+              </label>
+            )}
+            {mode === "password" && (
+              <label className="block">
+                Confirmar nova senha
+                <input
+                  required
+                  type="password"
+                  minLength={10}
+                  maxLength={128}
+                  autoComplete="new-password"
+                  value={confirmation}
+                  onChange={(e) => setConfirmation(e.target.value)}
                   className="form-input"
                 />
               </label>

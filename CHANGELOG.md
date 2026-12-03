@@ -112,3 +112,11 @@ Pagamentos, cursos e acervo continuam em desenvolvimento.
 - Registrada decisão de adiar novas fotografias e priorizar operação, administração,
   Mercado Pago em testes, domínio e validação para lançamento.
 - Sem alterações no código, banco, credenciais ou hospedagem nesta atualização.
+
+## 2026-12-03 — Recuperação de conta 0.9
+
+- Recuperação reconhecida pelo provider global mesmo quando o link abre outra rota.
+- Formulário exige confirmação da nova senha e sessão autenticada para a atualização.
+- Logout/troca de conta descartam consultas antigas e limpam permissões anteriores.
+- Guia LAUNCH.md registra domínio pretendido e validações operacionais pendentes.
+- Sem alterações em banco, DNS, secrets ou pagamentos.

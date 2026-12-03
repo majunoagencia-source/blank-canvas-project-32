@@ -83,3 +83,18 @@ Domínio, identidade da conta administrativa e credenciais ainda precisam ser
 fornecidos/configurados pelo titular nos canais apropriados. Não armazenar secrets
 no GitHub nem solicitá-los pelo chat. Produção financeira depende de validação e
 autorização explícita. Este registro altera prioridades, não implementa esses itens.
+
+## Autenticação 0.9 — 03/12/2026
+
+Recuperação capturada no AuthProvider, independentemente da rota de entrada, com
+aviso para /conta e confirmação da nova senha. Evento de logout/troca de usuário
+invalida imediatamente consultas antigas; eventos do mesmo usuário preservam a UI.
+Quatro testes controlados cobrem recuperação antes de abrir conta, confirmação,
+conclusão, logout concorrente e troca de identidade. Sem teste operacional de e-mail.
+Consulta real confirmou zero usuários e zero atribuições administrativas nesta data.
+Domínio pretendido: www.basegastronomia.com.br, compra em andamento; configuração
+não verificada. LAUNCH.md detalha sequência e dependências reais de lançamento.
+
+Validação 0.9: 76 testes em 15 arquivos passaram; TypeScript, lint e build de produção
+concluídos sem erros. Banco consultado somente para contagens, sem escrita. Jornada
+real de e-mail, publicação no domínio e Mercado Pago continuam não validados.
